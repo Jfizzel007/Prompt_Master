@@ -37,6 +37,10 @@ Direkt **nach Phase 3, vor der Übergabe** an den User. Anwendung der offizielle
      `{{VERIFY_BEFEHL}}` mit dem Projekttyp überein? Ist `git` initialisiert + erster Commit da?
   4. **Trockenlauf `/next`:** Den `/next`-Command **lesen** und durchdenken: Findet er den nächsten
      `[ ]`-Schritt in `PLAN.md`? Ist das Gate ausführbar?
+  5. **MCP-Abhängigkeit:** Braucht die Pipeline ein MCP (z. B. Art via PixelLab)? Dann muss es —
+     **nach User-Zustimmung** (Consent zuerst, s. `phase-1-scaffold.md` §6) — entweder im Zielordner
+     verdrahtet sein (`.mcp.json`, `${ENV}`-Token, **gitignored**) **oder** als klares TODO in `PLAN.md`
+     stehen. Kein inline-Token in git-getrackten Dateien.
 - **Rückgabe-Vertrag** (wie alle Subagenten): **Geprüft · Befunde (Datei:Zeile) · Verdict (PASS/FAIL)
   · Offenes**. Erst Befunde, dann Verdict (autoregressiv, `references/evals.md` §2).
 - **FAIL** → vor der Übergabe fixen, dann erneut. Jeder echte Fund → eine Meta-Lesson (`area`

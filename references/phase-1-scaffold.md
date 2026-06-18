@@ -74,5 +74,20 @@ an dem später das Modell-Routing eskaliert. Details: `references/phase-2-orches
   nach `<projekt>/.claude/agents/` kopieren & anpassen.
 - Wenige, scharf beschriebene Einheiten (Auffindbarkeit!).
 
+### MCP-Abhängigkeiten — **Consent zuerst** (nicht ungefragt suchen!)
+Hängt die geplante Pipeline an einem **MCP** (z. B. PixelLab für Pixel-Art, Playwright für UI-Checks)?
+MCP-Server sind in Claude Code **pro Projekt** (`<projekt>/.mcp.json`), nicht automatisch global — ein
+global wirkender Agent (z. B. `pixellab-meister`) heißt **nicht**, dass sein MCP im Zielordner verbunden ist.
+- **NIEMALS** ungefragt die Maschine, globale Configs oder **andere Projekte** des Users durchsuchen
+  (dort liegen evtl. fremde Tokens/Daten — bei Übergabe an Dritte tabu).
+- **Den User fragen und den Weg WÄHLEN lassen:** (a) *suchen* darf ich? · (b) *schickst* du mir die
+  Config? · (c) soll ich es für den Zielordner *einrichten*? · (d) nur als **TODO in `PLAN.md`**
+  vertagen? · (e) *nichts* (Fallback/später).
+- **Erst auf dem gewählten Weg** handeln. Beim Einrichten: `<projekt>/.mcp.json` mit **`${ENV_VAR}`**-
+  Token (nie inline!) + `.mcp.json` in `.gitignore`; dem User `setx VAR "<token>"` nennen; Hinweis, dass
+  Claude Code beim Start fragt, ob Projekt-MCP-Server aktiviert werden → bestätigen.
+- Im **Smoke-Test** mit prüfen (siehe `references/self-improvement.md`).
+(Meta-Lesson: `meta/lessons/mcp-abhaengigkeit-pro-projekt-verdrahten.md`.)
+
 ## Abschluss Phase 1
 Kurz zusammenfassen, was angelegt wurde (Baum zeigen), dann zu Phase 2.
