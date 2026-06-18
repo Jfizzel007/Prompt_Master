@@ -1,0 +1,27 @@
+# Plan — {{PROJEKTNAME}}
+
+> MVP in kleine, **verifizierbare** Schritte zerlegt. Jeder Schritt hat ein Erfolgskriterium (Gate).
+> Status: [ ] offen · [~] in Arbeit · [x] verifiziert fertig.
+
+## MVP-Ziel
+{{MVP_BESCHREIBUNG}}
+
+## Meilenstein 1 — {{M1_NAME}}
+- [ ] {{SCHRITT}} — *Gate:* {{ERFOLGSKRITERIUM}} — *Modell:* Sonnet/Opus
+- [ ] …
+
+## Meilenstein 2 — {{M2_NAME}}
+- [ ] …
+
+## Backlog (nach MVP)
+- {{SPAETER}}
+
+## Offene Fragen
+- {{OFFEN}}
+
+---
+*Arbeitsweise:* `/next` (= Schritt nehmen → delegieren/umsetzen → **`/gate`** → bei grün abhaken,
+**committen**, Lesson/Decision in `vault/`) → nächster Schritt. Bei Gate-Fail: **Triage**, dann auf
+Opus eskalieren (siehe CLAUDE.md).
+*Gates gut formulieren:* prüfbar (Befehl/sichtbares Verhalten), plus möglichst **eine Probe abseits
+des Happy Path** (z. B. „… und bei leerer Eingabe kein Crash").

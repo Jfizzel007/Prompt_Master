@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash({{VERIFY_BEFEHL}}*)",
+      "Bash({{BUILD_BEFEHL}}*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Read(**/secrets/**)",
+      "Bash(git push --force*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "{{FORMAT_BEFEHL_ODER_BLOCK_ENTFERNEN}}" }
+        ]
+      }
+    ]
+  }
+}

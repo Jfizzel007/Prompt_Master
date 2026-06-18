@@ -1,0 +1,14 @@
+# Claude Code — persönliche, nicht zu teilende Einstellungen
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# temporäre Dateien
+*.log
+*.tmp

@@ -1,0 +1,32 @@
+# Spec — {{PROJEKTNAME}} ({{PROJEKTTYP}})
+
+> Ergebnis von Phase 0 (Intake). Diese Datei ist die **verbindliche Grundlage** für PLAN.md,
+> CLAUDE.md und die Gates. Vom User **bestätigt** am: {{JJJJ-MM-TT}}.
+
+## Vision
+{{Was wird gebaut, für wen, welches Gefühl/Ziel? 2–4 Sätze in Klartext.}}
+
+## Scope / MVP
+- **Drin (MVP):** {{die kleinste Version, die den Kern beweist}}
+- **Bewusst draußen (später):** {{was absichtlich NICHT zum MVP gehört — gegen Scope-Creep}}
+
+## Vergleiche / Referenzen
+- {{Namen vergleichbarer Produkte/Spiele + was genau daran Vorbild ist}}
+- {{Bilder/Skizzen/Links — Pfade zu assets/ oder URLs}}
+
+## Plattform & Tech
+- {{Web/Desktop/Mobile/CLI …}} · {{Sprache/Engine/Framework — das Einfachste, das den MVP trägt}}
+- {{Datei-/Lauf-Struktur in einem Satz: wie startet/läuft man es?}}
+
+## Look & Feel
+- {{Stil/Stimmung; bei Spielen: Genre, Perspektive, Core-Loop, Win/Lose}}
+
+## Constraints
+- {{Zeit, Performance, Sprache/Lokalisierung, Zielgruppe, Tech-Vorgaben}}
+- Simplicity First (MVP zuerst) · Surgical Changes.
+
+## Erfolgskriterien → Verifikations-Gate (so prüfen wir „funktioniert & gut")
+Jeder Punkt ist **maschinell oder per Anschauen prüfbar** (wird zu den PLAN-Gates):
+1. {{konkretes, beobachtbares Kriterium}}
+2. {{… mindestens eine Probe abseits des Happy Path}}
+3. {{…}}

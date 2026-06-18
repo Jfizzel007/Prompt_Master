@@ -1,0 +1,78 @@
+# Phase 1 — Scaffold (Ordner + Struktur + Dateien + Obsidian-Vault)
+
+**Ziel:** Aus der Spec ein sauber eingerichtetes Projekt anlegen.
+
+## Schritt 1 — Zielordner klären (immer zuerst!)
+- Frage den User nach dem **Zielordner** ("In welchem Ordner soll das Projekt entstehen?").
+- Prüfe den Ordner: existiert er? Ist er leer? Liegt schon ein anderes Projekt drin?
+  - Falls nicht leer / fremder Inhalt → **nachfragen**, nicht hineinschreiben. Ggf. Unterordner anlegen.
+- Pfad **bestätigen lassen**, bevor du schreibst. (Surgical: nichts außerhalb des bestätigten Ordners anfassen.)
+
+## Schritt 2 — Tech-Entscheidung festziehen
+Auf Basis der Spec Engine/Sprache/Framework festlegen (oder die letzte offene Frage dazu klären).
+Wähle das Einfachste, das den MVP trägt (Simplicity First).
+
+## Schritt 3 — Verzeichnis-Hierarchie anlegen
+Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
+
+```
+<projekt>/
+  CLAUDE.md              # aus templates/project-CLAUDE.md.template, projektspezifisch gefüllt
+  spec.md                # die Spec aus Phase 0
+  PLAN.md                # aus templates/PLAN.md.template
+  src/                   # oder engine-spezifisch
+  assets/                # referenzbilder, art, sound
+  tests/                 # bzw. verify/ (Phase 2)
+  vault/                 # Obsidian-Vault (Phase 3) — langes Gedächtnis
+  .claude/
+    settings.json        # aus templates/settings.json.template: Permissions + Hooks
+    commands/            # aus templates/commands/: next/gate/lesson/dream/handover
+    skills/              # projekt-eigene Skills (nur bei Bedarf, Phase 2)
+    agents/              # aus templates/agents/: builder/reviewer (+ researcher bei Bedarf)
+  .gitignore             # projekttypgerecht
+```
+
+- Bei UI-Projekten zusätzlich `design/` für die HTML-Design-Richtungen aus Phase 0.
+- Keine leeren „Zukunfts"-Ordner anlegen, die der MVP nicht braucht.
+
+## Schritt 4 — Kern-Dateien schreiben
+1. **`spec.md`** — die in Phase 0 erarbeitete Spec, aus `templates/spec.md.template` (Platzhalter füllen).
+2. **`CLAUDE.md`** — aus `templates/project-CLAUDE.md.template`, Platzhalter `{{...}}` füllen
+   (Projektname, Tech-Stack, Konventionen, Verifikations-Befehl, Routing-Hinweis, Vault-Pfad).
+3. **`PLAN.md`** — aus `templates/PLAN.md.template`: MVP in **kleine, verifizierbare Schritte**
+   zerlegen (jeder Schritt mit klarem Erfolgskriterium → Hill-Climbing-fähig; wo möglich eine
+   Probe abseits des Happy Path).
+4. **Obsidian-Vault** unter `vault/` — siehe `references/phase-3-memory.md` (Struktur kopieren aus
+   `templates/vault/`, `purpose.md`/`index.md` mit Projektinfos füllen).
+5. **`.claude/settings.json`** — aus `templates/settings.json.template`: `{{VERIFY_BEFEHL}}`/
+   `{{BUILD_BEFEHL}}` durch die echten Projekt-Befehle ersetzen (→ autonomer Lauf ohne
+   Permission-Stopps), Secrets-Deny anpassen. Formatter-Hook: echten Befehl eintragen **oder den
+   ganzen `hooks`-Block entfernen** (kein Platzhalter-Müll hinterlassen!). Windows-tauglich halten.
+6. **`.claude/commands/`** — die 5 Commands aus `templates/commands/` kopieren und in
+   `next.md`/`gate.md` projektspezifische Stellen prüfen (Verify-Befehl wird aus CLAUDE.md gelesen
+   — meist 1:1 kopierbar).
+
+## Schritt 4b — Git initialisieren (Sicherheitsnetz, nicht optional)
+- `git init` + projekttypgerechte `.gitignore` (Engine/Sprache; `vault/` bleibt IM Repo —
+  Gedächtnis gehört versioniert; `.claude/settings.local.json` ignorieren).
+- Nach fertigem Scaffold: **erster Commit** („scaffold: projekt aufgesetzt").
+- Regel ins Projekt (steht im CLAUDE.md-Template): **Commit nach jedem bestandenen Gate.**
+
+## Schritt 5 — Verifikation vorbereiten (Übergabe an Phase 2)
+Lege fest, **wie man prüft, ob etwas funktioniert** (Befehl/Skript/Browser-Check). Das ist das Gate,
+an dem später das Modell-Routing eskaliert. Details: `references/phase-2-orchestration.md`.
+- Wo sinnvoll, Artefakte **agent-nativ prüfbar** bauen (Tests / `verify`-Befehl; bei UI: Zustand
+  maschinenlesbar, optional Playwright/Screenshots) — siehe `references/skills-and-agents.md` §6.
+
+## Schritt 6 — Tools/Agenten/Skills NUR bei Bedarf
+- **Skill-Finder zuerst:** reichen Claude-Code-Primitives oder ein vorhandener Skill
+  (global `~/.claude/skills/`, projekt `.claude/skills/`)? Dann **nichts** Neues bauen.
+- Nur bei **wiederkehrendem**, klar abgegrenztem Bedarf → projekt-eigenen Agent/Skill anlegen.
+  Methodik (Struktur, `description`=Trigger, Roster, Modellwahl): `references/skills-and-agents.md`.
+- **Agent-Vorlagen:** `templates/agents/builder.md` + `reviewer.md` (+ `researcher.md` bei
+  rechercheintensiven Projekten) mit `model`/`effort`/`tools` →
+  nach `<projekt>/.claude/agents/` kopieren & anpassen.
+- Wenige, scharf beschriebene Einheiten (Auffindbarkeit!).
+
+## Abschluss Phase 1
+Kurz zusammenfassen, was angelegt wurde (Baum zeigen), dann zu Phase 2.
