@@ -12,6 +12,18 @@
 Auf Basis der Spec Engine/Sprache/Framework festlegen (oder die letzte offene Frage dazu klären).
 Wähle das Einfachste, das den MVP trägt (Simplicity First).
 
+## Schritt 2b — Modus bestimmen: Greenfield vs. „Gehirn um bestehenden Code"
+Existiert der Code/das Tool **schon** und du baust nur das **Agenten-Gehirn drumherum** (kein Neubau)?
+Dann weicht das Vorgehen ab (Meta-Lesson: `meta/lessons/gehirn-um-bestehende-pipeline-scaffold.md`):
+- **Bestand sichten & sichern:** klären, welche Dateien „nie ändern" sind und welches **eine** Stück
+  offen ist. Die „nie ändern"-Dateien per **`permissions.deny`** (Edit/Write) sperren + eine
+  **Rollen-Disziplin-Tabelle** in die `CLAUDE.md` (was darf der Agent ändern, was nie).
+- **PLAN = Inbetriebnahme + Rezept:** „Meilenstein 0" (Umgebung/Reproduktion/Datenschutz — vom Scaffold
+  verifiziert `[x]`) + ein **wiederkehrendes Rezept** + die erste echte Aufgabe als erster `[ ]`.
+- **Domänen-Commands** statt nur der fünf generischen — bilde den realen wiederkehrenden Loop ab.
+- **Determinismus als Gate:** existierenden Output **byte-identisch reproduzieren** ist ein gültiger,
+  billiger Verify (statt neue Tests zu erfinden).
+
 ## Schritt 3 — Verzeichnis-Hierarchie anlegen
 Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
 
@@ -41,7 +53,10 @@ Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
    (Projektname, Tech-Stack, Konventionen, Verifikations-Befehl, Routing-Hinweis, Vault-Pfad).
 3. **`PLAN.md`** — aus `templates/PLAN.md.template`: MVP in **kleine, verifizierbare Schritte**
    zerlegen (jeder Schritt mit klarem Erfolgskriterium → Hill-Climbing-fähig; wo möglich eine
-   Probe abseits des Happy Path).
+   Probe abseits des Happy Path). **Vom Scaffold bereits verifizierte Schritte** (Boot/Gate grün,
+   Git init, Reproduktion) direkt als **`[x]` mit Commit-Verweis** unter „Meilenstein 0" eintragen,
+   damit `/next` auf der ersten **offenen** = echten Aufgabe startet.
+   (Meta-Lesson: `meta/lessons/plan-erledigte-scaffold-schritte-abhaken.md`.)
 4. **Obsidian-Vault** unter `vault/` — siehe `references/phase-3-memory.md` (Struktur kopieren aus
    `templates/vault/`, `purpose.md`/`index.md` mit Projektinfos füllen).
 5. **`.claude/settings.json`** — aus `templates/settings.json.template`: `{{VERIFY_BEFEHL}}`/

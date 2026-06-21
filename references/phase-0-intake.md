@@ -16,6 +16,10 @@ aus dem User, als der User sie vorab formuliert.)
    - **Beispielen/Material:** *"Hast du Bilder, Skizzen, Screenshots oder Links? Zieh sie gern in den Chat."*
    - **Konkretisierung:** *"Erklär mir den Teil X genauer — wie stellst du dir das vor?"*
 4. **Iterieren** bis genug. Lieber ein paar kurze Runden als ein Frageblock.
+5. **Entscheidungen konkret erklären, nicht abstrakt.** Musst du dem User einen technischen Trade-off
+   erklären (z. B. „warum X **nicht** umsetzen"), **starte mit einem Beispiel aus seinem eigenen
+   Material** (Code/Daten/Spalten) + einer **Analogie aus seiner Domäne**; abstrakte Prinzipien nur als
+   kurze Ergänzung. (Meta-Lesson: `meta/lessons/technische-entscheidung-mit-beispiel-erklaeren.md`.)
 
 ## Wann `AskUserQuestion` (Auswahl) erlaubt ist — sparsam!
 Nur, wenn **beides** zutrifft: es gibt **wenige, klar abgegrenzte Optionen** UND eine offene Frage

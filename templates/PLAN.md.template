@@ -6,6 +6,13 @@
 ## MVP-Ziel
 {{MVP_BESCHREIBUNG}}
 
+## Meilenstein 0 — Inbetriebnahme (vom Scaffold bereits verifiziert)
+<!-- Schritte, die der Scaffold SELBST herstellt UND verifiziert (Projekt bootet, Gate/Test grün,
+     Git init, Determinismus/Reproduktion ok), direkt als [x] mit Commit-Verweis eintragen — so startet
+     /next auf der ersten OFFENEN = echten Aufgabe. Bei reinem Greenfield ggf. weglassen.
+     (Stark bei „Gehirn um bestehenden Code" — siehe references/phase-1-scaffold.md Schritt 2b.) -->
+- [x] {{SCAFFOLD_VERIFIZIERT, z. B. Umgebung/Build/Reproduktion}} — *Gate:* {{WIE_VERIFIZIERT}} ✓
+
 ## Meilenstein 1 — {{M1_NAME}}
 - [ ] {{SCHRITT}} — *Gate:* {{ERFOLGSKRITERIUM}} — *Modell:* Sonnet/Opus
 - [ ] …
