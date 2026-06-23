@@ -37,6 +37,19 @@ vault/
   Schreiben **lieber ein Detail zu viel** (Datum, Pfade, Befehle, IDs, Fehlermeldungen wörtlich).
   Aufräumen ist `/dream`s Job, nicht der des Schreibenden.
 
+## Wissensbasis für belastbaren/kundengerichteten Output (Beleg-Pflicht + Seed)
+Speist der Vault **kundengerichteten/belastbaren** Output (Fach-/Domänenwissen, das in Kundenartefakte
+fließt — z. B. Technik/Recht/Finanzen), darf das Scaffolding **kein Wissen erfinden**. Regel
+(ergänzt die Härtegrad-Lesson `meta/lessons/agent-haertegrad-nach-zweck.md`, „hart=kundengerichtet"):
+- **Beleg-Pflicht je Wissensseite:** jede Fachaussage **mit Quelle** ODER ausdrücklich als *unsicher*
+  markiert; Unbelegtes fließt **nicht** in den Kunden-Output.
+- **Seed ehrlich kennzeichnen:** nur mündlich/vom Team genanntes Wissen mit **`Status: Seed`** + Datum
+  anlegen — nie als Fakt ausgeben. Lieber „unsicher" als eine plausible Erfindung.
+- **Belegtheits-Check im Gate:** der `reviewer` setzt **unbelegte** Behauptungen auf **FAIL**.
+- **On-Demand-Recherche-Command** (z. B. `/branche`, `/system`), der Seeds recherchiert, belegt und den
+  Status auf `belegt` hebt.
+(Meta-Lesson: `meta/lessons/fachwissen-seed-ehrlich-markieren.md`.)
+
 ## Lessons-Learned-Disziplin (das "besser werdende" Gedächtnis)
 - Lessons konkret & wiederverwendbar formulieren — keine Romane. **Immer `area:` setzen** (Bereich/Rolle).
 - Wiederkehrende, bewährte Muster sind Kandidaten für ein **eigenes Skill** (Skill-Selbstbau, siehe

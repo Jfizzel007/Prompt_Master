@@ -22,7 +22,12 @@ Dann weicht das Vorgehen ab (Meta-Lesson: `meta/lessons/gehirn-um-bestehende-pip
   verifiziert `[x]`) + ein **wiederkehrendes Rezept** + die erste echte Aufgabe als erster `[ ]`.
 - **Domänen-Commands** statt nur der fünf generischen — bilde den realen wiederkehrenden Loop ab.
 - **Determinismus als Gate:** existierenden Output **byte-identisch reproduzieren** ist ein gültiger,
-  billiger Verify (statt neue Tests zu erfinden).
+  billiger Verify (statt neue Tests zu erfinden). **Bei binärem/Office-Bestand** (Excel/Word/PDF mit
+  bedeutungstragendem Format) ist Byte-Identität unmöglich → stattdessen ein **Struktur-Integritäts-Gate
+  gegen das Original (`--baseline`)**: zähl-/eigenschaftsbasiert vergleichen (Farb-/Stil-Zellen,
+  Kommentare, Blätter/Abschnitte, Verknüpfungen) + Platzhalter-Scan für kundengerichtete Dateien; und den
+  **Roundtrip (laden→edit→speichern) vor der Doku beweisen**.
+  (Meta-Lesson: `meta/lessons/integritaets-gate-fuer-office-binaer-bestand.md`.)
 
 ## Schritt 3 — Verzeichnis-Hierarchie anlegen
 Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
