@@ -26,8 +26,11 @@ Dann weicht das Vorgehen ab (Meta-Lesson: `meta/lessons/gehirn-um-bestehende-pip
   bedeutungstragendem Format) ist Byte-Identität unmöglich → stattdessen ein **Struktur-Integritäts-Gate
   gegen das Original (`--baseline`)**: zähl-/eigenschaftsbasiert vergleichen (Farb-/Stil-Zellen,
   Kommentare, Blätter/Abschnitte, Verknüpfungen) + Platzhalter-Scan für kundengerichtete Dateien; und den
-  **Roundtrip (laden→edit→speichern) vor der Doku beweisen**.
-  (Meta-Lesson: `meta/lessons/integritaets-gate-fuer-office-binaer-bestand.md`.)
+  **Roundtrip (laden→edit→speichern) vor der Doku beweisen**. Dieselbe Gate-Idee trägt auch für
+  **strukturierte Text-/XML-Artefakte, die das Projekt *erzeugt*** (BPMN/SVG/JSON): wohlgeformt · interne
+  Referenzen gehen auf · Pflicht-Struktur vorhanden (z. B. BPMN-DI/Layout).
+  (Meta-Lessons: `meta/lessons/integritaets-gate-fuer-office-binaer-bestand.md`,
+  `meta/lessons/verwandte-faehigkeit-an-domaenengehirn-andocken.md`.)
 
 ## Schritt 3 — Verzeichnis-Hierarchie anlegen
 Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
