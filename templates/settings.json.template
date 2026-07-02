@@ -1,3 +1,6 @@
+// HINWEIS (Schablone, vor Gebrauch füllen): Bei Modus "lokal-only / kein Git" (sensible Privatdaten —
+// siehe references/phase-1-scaffold.md §4b) die git-Allows UNTEN entfernen und stattdessen die
+// Verify-Allow behalten; Versionierung läuft dann über vault/log.md. Diese Kommentarzeilen löschen.
 {
   "permissions": {
     "allow": [

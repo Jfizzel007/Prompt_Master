@@ -75,11 +75,23 @@ Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
    `next.md`/`gate.md` projektspezifische Stellen prüfen (Verify-Befehl wird aus CLAUDE.md gelesen
    — meist 1:1 kopierbar).
 
-## Schritt 4b — Git initialisieren (Sicherheitsnetz, nicht optional)
+## Schritt 4b — Git initialisieren (Default-Sicherheitsnetz)
 - `git init` + projekttypgerechte `.gitignore` (Engine/Sprache; `vault/` bleibt IM Repo —
   Gedächtnis gehört versioniert; `.claude/settings.local.json` ignorieren).
 - Nach fertigem Scaffold: **erster Commit** („scaffold: projekt aufgesetzt").
 - Regel ins Projekt (steht im CLAUDE.md-Template): **Commit nach jedem bestandenen Gate.**
+
+### Modus: lokal-only / kein Git (bei sensiblen Privatdaten — bewusst klären!)
+Bei **sensiblen Privatdaten** (z. B. Recht, Finanzen) im Intake
+**Git ja/nein** aktiv fragen. Will der User **kein Repo** (häufig genau hier — nichts soll versehentlich
+committet/gepusht werden), dann Git **an ALLEN Stellen konsistent entfernen** (sonst „git-Leichen"):
+- **`settings.json`** — keine `git add/commit`-Allows (Block weglassen).
+- **`commands/next.md` + `handover.md`** — „committen" → **Eintrag in `vault/log.md`** ersetzen.
+- **`PLAN.md`** — keinen Commit-Verweis; „Meilenstein 0" ohne Git-Schritt.
+- **`CLAUDE.md`** — Abschnitt „Versionierung ohne Git": Nachvollziehbarkeit via **`vault/log.md`** +
+  **immutable Roh-Baseline** (`_rohdaten/` per `permissions.deny`), gegen die sich der Stand prüfen lässt.
+- Optional **einmal** anbieten: rein-lokales Git (nie gepusht) als Rollback-Netz — Default aber aus.
+(Meta-Lessons: `meta/lessons/lokal-only-kein-git-modus.md`, `meta/lessons/gehirn-um-sensiblen-privatdaten-bestand.md`.)
 
 ## Schritt 5 — Verifikation vorbereiten (Übergabe an Phase 2)
 Lege fest, **wie man prüft, ob etwas funktioniert** (Befehl/Skript/Browser-Check). Das ist das Gate,
