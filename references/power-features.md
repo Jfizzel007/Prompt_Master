@@ -1,4 +1,4 @@
-# Claude-Code-Power-Features (verifiziert Juni 2026)
+# Claude-Code-Power-Features (verifiziert 2026-07-02, Claude Code v2.1.198)
 
 > Operative Referenz für das Scaffolding: **welche Claude-Code-Mechanik wofür**, mit korrekter Syntax.
 > Das hier nutzen <1 % der Nutzer — genau deshalb steht es hier. Beim Aufsetzen gezielt einsetzen,
@@ -38,9 +38,11 @@ Arbeitsschleife des Projekts (nächster Schritt → Gate → Lesson) reproduzier
 ## 3) Subagenten-Frontmatter (`.claude/agents/*.md`) — vollständige Feldliste
 `name`, `description` (steuert Auto-Delegation!), `model` (`sonnet|opus|haiku|inherit`oder volle ID),
 `effort` (`low|medium|high|xhigh|max`), `tools` (Allowlist) / `disallowedTools`,
-`maxTurns` (Runden-Limit), `skills` (Skills vorladen), `memory` (`user|project|local` — persistentes
+`maxTurns` (Runden-Limit — ⚠️ Enforcement aktuell lückenhaft, bekannter Bug; nicht als hartes Gate
+verlassen), `skills` (Skills vorladen), `memory` (`user|project|local` — persistentes
 Agenten-Gedächtnis), `background: true` (läuft im Hintergrund), `isolation: worktree`
 (eigener Git-Worktree → parallele Builder kollidieren nicht), `permissionMode`.
+- **Nested Subagents** (bis 5 Ebenen) sind inzwischen möglich; sparsam nutzen (Kontext-Hygiene).
 - Constraints **technisch** durchsetzen (Reviewer: `tools: Read, Grep, Glob, Bash` = kann nicht editieren).
 - Agents-Ordner wird **rekursiv** gescannt (`.claude/agents/review/…` ok).
 
@@ -89,12 +91,25 @@ Präzedenz: `settings.local.json` (persönlich, gitignored) > Projekt `settings.
 ## 9) Denkleistung & Modi
 - **`ultrathink`** als Wort im Prompt → maximales Nachdenken für DIESEN einen Schritt
   (punktueller Boost ohne Effort-Umstellung).
-- `/effort low–max` (Projekt-Default hier: `high`, Review `max`, `xhigh` meiden — Verbrauch).
+- `/effort low–max` (Projekt-Default: `high`; Review `max`; **Coding/Agentic auf Opus 4.8/Sonnet 5:
+  `xhigh` ist ok und offiziell empfohlen** — die alte „xhigh meiden"-Regel ist überholt.
+  Fable 5: bei `high` starten).
 - **`/model opusplan`**: Opus **plant** (Plan-Mode), Sonnet **führt aus** — eingebautes
   Zwei-Modell-Routing, passt exakt zu unserer Orchestrierung. Als Option im Projekt nennen.
-- `/fast` (Fast Mode, Opus): teurer, schnellerer Output — für Spec-/Design-Iteration.
+- `/fast on|off` (Fast Mode, Opus 4.8): ~2× Kosten für ~2,5× Output-Speed — für Spec-/Design-Iteration.
 - `/goal <ziel>`: persistentes Ziel, Claude arbeitet bis erfüllt (`/goal clear` beendet).
 - Auto Mode (Shift+Tab cyclen) für autonome Läufe — Empfehlung der Anthropic-Teams.
+
+## 9b) Multi-Agent-Orchestrierung im Harness (neu seit ~Juli 2026)
+- **Dynamic Workflows** (Opus 4.8+/Fable): User sagt „run a workflow" oder nutzt das Stichwort
+  **`ultracode`** → Claude orchestriert 10–100+ Subagenten skriptgesteuert (Fan-out, Verify-Panels,
+  Pipelines); `/workflows` zeigt laufende Runs. **Explizites Opt-in nötig** (Token-Kosten!) —
+  beim Scaffolding als Option für große Migrations-/Audit-Aufgaben erwähnen, nicht als Default.
+  Achtung: `ultracode` ist KEIN Effort-Level, sondern koppelt `xhigh` + Multi-Agent-Workflows.
+- **Agent Teams** (experimentell, `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`): benannte Teammates
+  per `Agent(name:…)`. Noch nicht in Scaffolds verdrahten — erst beobachten.
+- **Background-Sessions:** `claude --bg` bzw. `background: true` im Agent-Frontmatter; `/resume`
+  listet sie. Für lange Gate-/Verify-Läufe neben interaktiver Arbeit.
 
 ## 10) MCP — zuletzt in der Hierarchie, aber richtig
 Projekt-Config in **`.mcp.json`** (ins Git) oder via `claude mcp add`:
@@ -110,7 +125,8 @@ Projekt-Config in **`.mcp.json`** (ins Git) oder via `claude mcp add`:
 Vor JEDEM Eigenbau prüfen — das liefert Claude Code schon mit:
 | Built-in | Zweck |
 |---|---|
-| `/code-review [low–ultra]` | Review des Diffs/Branches (Bugs, Vereinfachung) |
+| `/code-review [low–max]` | Review des Diffs/Branches (Bugs, Vereinfachung); `--fix` wendet an, `--comment` postet in PR |
+| `/code-review ultra` | Cloud-Multi-Agent-Review des Branches/PRs (Research Preview, ~$5–20/Review, 5–10 Min) — für kritische Gates |
 | `/security-review` | Security-Review der anstehenden Änderungen |
 | `/simplify` | Reuse-/Vereinfachungs-Pass über geänderten Code |
 | `/verify` · `/run` | App wirklich starten & Verhalten prüfen (nicht nur Tests) |

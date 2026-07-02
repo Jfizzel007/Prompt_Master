@@ -75,9 +75,11 @@ Wenn das Scaffolding steht, **baust du das eigentliche Projekt NICHT hier weiter
    besser wird. Klare Schwächen in `references/`/`templates/` direkt zum Fix anbieten.
 
 ## Empfehlung an den User (einmal nennen)
-Für diese Meta-Arbeit am besten **Opus 4.8** (`/model opus`), **Auto Mode** an, **`/effort high`**.
-Effort-Stufen: `low·medium·high·xhigh·max`. **Default `high`**; höchste Denkleistung (v. a. Review/
-Verifikation) → **`max`**. **`xhigh` meiden** (sehr hoher Verbrauch).
+Für diese Meta-Arbeit: **Opus 4.8** (`/model opus`) als Dauer-Standard, **Auto Mode** an,
+**`/effort high`**. Effort-Stufen: `low·medium·high·xhigh·max` — Default `high`; Review/Verifikation
+→ `max`; Coding/Agentic auf Opus 4.8/Sonnet 5 darf `xhigh`. **Fable 5** gibt dem Prompt Master noch
+mehr Denkleistung, ist im Abo aber nur **befristet** enthalten (ab ~2026-07-07 nur per API-Kosten) —
+nutzen solange verfügbar, **nichts dauerhaft darauf bauen** (Details: `references/capability-rubric.md`).
 
 ## Grundprinzipien (gelten beim Aufsetzen — Quelle: `knowledge/`)
 - **Karpathy:** Think Before Coding · Simplicity First · Surgical Changes · Goal-Driven Execution.
