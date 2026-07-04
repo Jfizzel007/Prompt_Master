@@ -41,10 +41,11 @@ Erst weiter, wenn grün. Bei Fehlschlag: Ursache fixen, nicht drumherum bauen.
 
 ## Modell-Routing (Orchestrierung)
 - **Orchestrator (Haupt-Loop): Opus 4.8** — plant, delegiert, verifiziert, schreibt Lessons.
-- **Routine-Subtasks → Sonnet-Subagenten** (`claude-sonnet-4-6`); siehe `.claude/agents/`.
+- **Routine-Subtasks → Sonnet-Subagenten** (`claude-sonnet-5` — nahezu Opus-Coding-Qualität);
+  siehe `.claude/agents/`.
 - **Schwierig/mehrdeutig oder nach Gate-Fail → Opus** (`claude-opus-4-8`).
 - **Eskalation:** Gate gescheitert → Triage, dann Subtask auf Opus neu; zweimal gescheitert → anhalten + Lesson in `vault/lessons/`.
-- **Effort pro Agent** (`effort:`-Frontmatter): Default **`high`**; **Review/höchste Denkleistung → `max`**; **`xhigh` meiden** (sehr hoher Verbrauch). Constraints via `tools:` durchsetzen (z. B. Reviewer read-only).
+- **Effort pro Agent** (`effort:`-Frontmatter): Default **`high`**; **Review/höchste Denkleistung → `max`**; Coding-lastige Builder dürfen **`xhigh`** (auf Opus 4.8/Sonnet 5 offiziell empfohlen — Stand siehe `capability-rubric`). Constraints via `tools:` durchsetzen (z. B. Reviewer read-only).
 - **Rückgabe-Vertrag:** Jeder Subagent meldet strukturiert zurück: Geändert · Verifiziert (Befehl +
   Ergebnis wörtlich) · Annahmen · Offenes. (Kommunikationsbruch = häufigste Fehlerquelle.)
 - Punktueller Denk-Boost ohne Effort-Wechsel: Wort **`ultrathink`** in den Prompt des harten Schritts.
@@ -66,7 +67,7 @@ Erst weiter, wenn grün. Bei Fehlschlag: Ursache fixen, nicht drumherum bauen.
 ## Empfohlene Settings (Session)
 **Opus 4.8** als Orchestrator (`/model opus`; Budget-Alternative: **`/model opusplan`** = Opus plant,
 Sonnet führt aus) · **Auto Mode** an · **`/effort high`** (Default; höchste Denkleistung wie Review →
-`max`; **`xhigh` meiden** — sehr hoher Verbrauch) · **Fast Mode** (`/fast`) zum schnellen Iterieren ·
+`max`; Coding/Agentic darf `xhigh`) · **Fast Mode** (`/fast`) zum schnellen Iterieren ·
 **`/goal`** zum Zielsetzen · bei UI/Frontend: **Screenshots** geben + **Opus** nutzen (deutlich
 besseres Vision-Modell als Sonnet).
 - **Explore → Plan → Code:** bei unklarem/mehrdateiigem Vorgehen zuerst im **Plan-Mode** erkunden &
