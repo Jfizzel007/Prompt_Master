@@ -32,6 +32,35 @@ Dann weicht das Vorgehen ab (Meta-Lesson: `meta/lessons/gehirn-um-bestehende-pip
   (Meta-Lessons: `meta/lessons/integritaets-gate-fuer-office-binaer-bestand.md`,
   `meta/lessons/verwandte-faehigkeit-an-domaenengehirn-andocken.md`.)
 
+## Schritt 2c — Modus C: **Fremder Fahrer im Claude-Harness** (lokales Modell / Fremd-Anbieter)
+Will der User ein **anderes Modell** das Claude-Code-Harness fahren lassen (lokal via LM Studio/
+Ollama oder eine Fremd-API) — gleiche CLAUDE.md, Commands, Tools? Dann gilt zusätzlich
+(Referenz-Lauf: `Fremdmodell-Prüfstand`, 2026-07; Meta-Lessons:
+`meta/lessons/bruecke-reale-request-form-testen.md`, `meta/lessons/leitplanken-aus-code-fuer-schwache-fahrer.md`):
+- **Zwei Türen:** Umleitung (`ANTHROPIC_BASE_URL`) NIE fest verdrahten (weder settings noch `setx`),
+  nur per **Start-Skript** — Tür A (echtes Claude) bleibt für Wartung/Testat sauber. Troubleshooting-
+  Eintrag für „vergessene dauerhafte Umleitung" vorsehen (kapert sonst alle Sessions).
+- **Brücke = dünnster Sanitizer:** Erst prüfen, was der Runtime **nativ** kann (LM Studio spricht
+  `/v1/messages` nativ — verifiziert 2026-07-08, neu stempeln!). Nur das Delta sanitizen (Praxis-Fall:
+  System-Messages **mitten** im Verlauf → `user` umbenennen; Chat-Templates sind strenger als APIs).
+  Stdlib, im Projekt, **gegen Mock getestet** ausliefern.
+- **Verify mit REALER Request-Form:** Stufen-Skript (Server → Chat → Tool-Call → Proxy); die
+  Proxy-Stufe stellt die echte Harness-Anfrage nach (System-Block mitten im Verlauf + Tool-Schema) —
+  nie nur Hello-World. Stufen-Nummern werden zur Diagnose-Sprache mit dem User.
+- **Leitplanken aus Code, nicht Prosa** (schwache Fahrer wissen Regeln, befolgen sie aber nicht):
+  🪪-Identitäts-Absatz in CLAUDE.md („DU, der Leser, BIST der Fahrer — Ich-Form") · harte Zahlen statt
+  Prinzipien (>300 Zeilen → nie am Stück; **Zerlege-Skript beilegen**) · `permissions.deny` auf alle
+  Originale · Runtime-Überlauf auf „Stoppen" (nie „Mitte kürzen") · Selbst-Checks decken **jedes**
+  zählbare Kriterium (Messung statt Behauptung) · empfohlene Runtime-Settings als Checkliste mit
+  Abhak-Gate (Doku allein driftet — Praxis: 124K statt 64K gesetzt).
+- **Prüfstand vor echter Arbeit:** gestufte T-Aufgaben + **Scorecard** mit Spalte „Geprüft (Tür A)" —
+  Selbstbericht ≠ Wahrheit, Tür A testiert (fing im ersten Lauf einen falschen PASS). Kontext-Verbrauch
+  mitmessen; die Auto-Kompression des Harness greift bei kleinen Fenstern **zu spät** → kleine Sessions,
+  eine Aufgabe pro Session.
+- **Bewährte Bausteine kopieren** statt neu bauen: `bridge/mini_proxy.py`, `bridge/verify_bridge.py`,
+  `tools/split_handbuch.py`, T-Aufgaben + Scorecard aus `Fremdmodell-Prüfstand` — dabei an die neue
+  Domäne anpassen (`meta/lessons/kopierte-bausteine-an-domaene-anpassen.md`).
+
 ## Schritt 3 — Verzeichnis-Hierarchie anlegen
 Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
 
