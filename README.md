@@ -60,8 +60,8 @@ finde sie."). Reviews liefern **erst Befunde, dann Verdict** (weil LLMs autoregr
 ihre eigene Note nur noch rationalisieren).
 
 ### 3. Er nutzt **intelligentes Modell-Routing** (spart Geld, hält Qualität)
-- **Opus 4.8 orchestriert** — plant, delegiert, verifiziert, entscheidet.
-- **Sonnet-4.6-Subagenten** erledigen klar spezifizierte Routine.
+- **Opus orchestriert** (Alias `opus` → aktuell Opus 5) — plant, delegiert, verifiziert, entscheidet.
+- **Sonnet-Subagenten** (`sonnet` → Sonnet 5) erledigen klar spezifizierte Routine und normales Coding.
 - Bei einem **gescheiterten Gate eskaliert** der Subtask automatisch auf Opus.
 - „Effizienz vor roher Power": erst billig versuchen, gezielt eskalieren.
 
@@ -109,7 +109,8 @@ Methodik. → [Details unten](#-der-selbstverbesserungs-loop-das-besondere).
 ## 🚀 So benutzt du ihn
 
 1. **Öffne diesen Ordner** (`Prompt_Master`) in VSCode.
-2. Starte eine **neue Claude-Code-Session**. Empfehlung: **Opus 4.8** (`/model opus`), **Auto Mode** an,
+2. Starte eine **neue Claude-Code-Session**. Empfehlung: **Fable 5.1** (`/model fable`; im Max-Abo bis 50 % des
+   Wochenlimits enthalten, im Pro-Abo nur gegen Credits) oder **Opus 5** (`/model opus`), **Auto Mode** (Default),
    **`/effort high`**.
 3. Claude lädt automatisch die `CLAUDE.md` und wird zum **Prompt Master**.
    *(Falls nicht: sag „lies die CLAUDE.md in diesem Ordner".)*
@@ -279,8 +280,9 @@ Nein, aber es lohnt sich. Der Vault ist reines Markdown und funktioniert auch oh
 bekommst du Graph-Ansicht und Wikilink-Navigation gratis dazu.
 
 **Welches Modell soll ich nehmen?**
-Für die Meta-Arbeit: **Opus 4.8**, Auto Mode, `/effort high` (Review/Verifikation → `max`; `xhigh`
-meiden — sehr hoher Verbrauch). Budget-Alternative: `/model opusplan` (Opus plant, Sonnet führt aus).
+Für die Meta-Arbeit: **Fable 5.1** (sofern das Abo es trägt) oder **Opus 5**, Auto Mode, `/effort high`
+(Review/Verifikation → `max`; Coding/Agentic darf `xhigh`). Budget-Alternative: `/model opusplan` (Opus plant,
+Sonnet führt aus). Stand + Verfallsdatum: `references/capability-rubric.md`.
 
 **Was, wenn die `CLAUDE.md` nicht automatisch geladen wird?**
 Sag einfach „lies die CLAUDE.md in diesem Ordner" — dann übernimmt der Prompt Master.

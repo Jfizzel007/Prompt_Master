@@ -57,5 +57,7 @@ Zusammenfassung** zeigen und um Bestätigung/Korrektur bitten. Erst nach OK → 
 - **`spec.md`** (wird in Phase 1 in den Ordner geschrieben, Vorlage: `templates/spec.md.template`):
   Vision · Scope/MVP · Vergleiche/Referenzen · Tech · Look&Feel · Constraints · Erfolgskriterien.
 - **Optional (UI-lastige Projekte):** 2–4 anklickbare **HTML-Design-Richtungen** generieren lassen,
-  User wählt/kommentiert (ergonomischer als langes Markdown; Screenshots/Playwright möglich).
-  Tipp an den User: für diese Iteration ist **`/fast`** (Fast Mode) ideal.
+  User wählt/kommentiert (ergonomischer als langes Markdown; Screenshots/Playwright möglich). Lokale
+  HTML-Datei ist der Default; will der User einen **Link** zum Aufheben/Teilen, dieselbe Seite als
+  **Artifact** veröffentlichen (`references/power-features.md` §9c — auf Pro/Max Präsentationsfläche, Feedback
+  weiter im Chat). Bei größeren Mockup-Runden: `/design` (Artboard-Canvas).

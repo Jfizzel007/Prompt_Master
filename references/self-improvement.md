@@ -41,6 +41,9 @@ Direkt **nach Phase 3, vor der Übergabe** an den User. Anwendung der offizielle
      **nach User-Zustimmung** (Consent zuerst, s. `phase-1-scaffold.md` §6) — entweder im Zielordner
      verdrahtet sein (`.mcp.json`, `${ENV}`-Token, **gitignored**) **oder** als klares TODO in `PLAN.md`
      stehen. Kein inline-Token in git-getrackten Dateien.
+  6. **Fremd-Agent-Dubletten:** `grep -l "" AGENTS.md .cursorrules 2>/dev/null` — liegt eine parallele
+     Instruktionsdatei, muss die `CLAUDE.md` sie per `@AGENTS.md` importieren (kein Symlink auf Windows)
+     oder die Dublette wird gemeldet (`meta/lessons/agents-md-import-statt-symlink.md`).
 - **Rückgabe-Vertrag** (wie alle Subagenten): **Geprüft · Befunde (Datei:Zeile) · Verdict (PASS/FAIL)
   · Offenes**. Erst Befunde, dann Verdict (autoregressiv, `references/evals.md` §2).
 - **FAIL** → vor der Übergabe fixen, dann erneut. Jeder echte Fund → eine Meta-Lesson (`area`
@@ -51,6 +54,28 @@ Direkt **nach Phase 3, vor der Übergabe** an den User. Anwendung der offizielle
   (nicht den ganzen Ordner). Hat der User schon gebaut: verzögerte Nachfrage stellen.
 - **Übergabe (nach Phase 3):** Smoke-Test laufen lassen → Befunde fixen.
 - **Sitzungsende:** **`/retro`** → Lessons + Log + Index; Sofort-Fixes an `references/`/`templates/` anbieten.
+
+## Selbst-Update-Lauf: zeitgebundene Fakten frisch halten (fest eingebaut 2026-09-07)
+Modell-, Preis- und Feature-Wissen verfällt in Wochen; die `references/` sind aber als zeitlose Regeln
+formuliert. Darum ein eigener, wiederholbarer Lauf (2× gebraucht: 2026-07-02, 2026-09-07):
+- **Trigger:** letzter Stempel „verifiziert JJJJ-MM-TT" in `capability-rubric.md`/`power-features.md` ist
+  **>4–6 Wochen** alt · neue Modellfamilie/Claude-Code-Major · User bringt neue Quellen (Videos, Links).
+- **Ablauf:**
+  1. **Harness-Version feststellen** — aus dem Bundle-Pfad (`…/bundled-skills/<version>/`), *nicht* aus
+     `claude --version` (PATH-Binary kann alt sein). Beide nennen; User ggf. auf Update hinweisen.
+  2. **Quellen-Hierarchie:** gebündelter **`claude-api`-Skill** (Modelle/Preise/API) und **offizielle Docs**
+     (code.claude.com/docs, Changelog, support.claude.com für Plan-Regeln) **schlagen** jede Recherche-
+     Agent-Prosa. Agenten-Aussagen zu harten Fakten (Preise, Event-Namen, Defaults) nur mit URL übernehmen.
+  3. **Videos** (Talks, Demos) per `/watch` sichten — vorher `yt-dlp -U` + Testdownload (Preflight driftet).
+     Frames an Subagenten mit Rückgabe-Vertrag (Timeline · Feature-Liste · Kernbotschaft · Unsicher).
+  4. **Vorschlagsdokument** (Fakten A / Erkenntnisse B / Änderungen C / Fragen D) → **Judge** (Opus, `max`,
+     read-only + Web): Faktencheck mit Beleg, ACCEPT/MODIFY/REJECT je Änderung, Übersehenes, **erst
+     Befunde, dann Verdict**. Ohne Judge keine Preis-/Plan-Fakten einbauen.
+  5. **Plan-Gate prüfen**, bevor ein Feature ins Werkzeug wandert: Abo oder API? Pro/Max oder Team/
+     Enterprise? Windows? (Artifact-Kommentare, Claude Tag, Split-Panes sind plan-/plattformgebunden.)
+  6. **Sweep** über `references/` **und** `templates/` **und** `CLAUDE.md` nach Modell-IDs, Preisen,
+     Versionsnummern, „meiden"-Regeln (grep) — Templates nur mit **Aliassen**, IDs nur gestempelt in Prosa.
+  7. Stempel setzen, Meta-Lessons + `meta/log.md` + `meta/index.md`, Commit `meta: Selbst-Update …`.
 
 ## Promotion: von der Lesson zur gebauten Verbesserung
 Eine Meta-Lesson ist nur ein **Merkzettel**. Sobald ein Muster **≥2×** auftrat und sich bewährt:

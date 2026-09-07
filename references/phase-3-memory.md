@@ -65,6 +65,12 @@ widersprüchliche Vorgaben, schlechtere Ergebnisse.
 - **Selektiv ziehen:** Der Orchestrator gibt einem Subagenten **nur** die zu seiner Rolle/seinem Task
   passenden Lessons/Regeln mit — **niemals** den ganzen Vault, alle Lessons oder die ganze Historie.
 - Faustregel: pro Task fragen „**Welche `area` ist betroffen?**" → nur diese Lessons/Regeln laden.
+- **Nativ skopen, wo es Pfade gibt:** Bereichs-Konventionen als `.claude/rules/<thema>.md` mit
+  `paths:`-Frontmatter — der Harness lädt sie nur beim Arbeiten an passenden Dateien
+  (`references/power-features.md` §4b). Lessons bleiben im Vault (menschenlesbar, versioniert).
+- **Auto-Memory** der Hauptsession (`~/.claude/projects/<projekt>/memory/`, machine-local) und
+  `memory:`-Frontmatter für Agenten sind **kein Ersatz** für den Vault: nicht im Repo, nicht von `/lesson`/
+  `/dream` gepflegt. Dem User bei der Übergabe nennen (`/memory` zeigt, was Claude sich selbst merkt).
 - **Auto-Promote bei Volumen:** sammeln sich in einer `area` viele Lessons (Richtwert **> 8–10**),
   in einen Unterordner **`lessons/<area>/`** aufteilen → dann per **Pfad** skopen (nur diesen Ordner
   lesen, kein „grep alles"). Klein/mittel: flach + `area:`-Frontmatter genügt. (Sehr viel Volumen →

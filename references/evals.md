@@ -83,3 +83,11 @@ evals/
 ```
 Judge-Läufe macht der Reviewer-Agent (Gründe→Score!), deterministische Checks der Verify-Befehl.
 **Evals wachsen mit:** neue Anforderung → neuer Task/Grader, NICHT neue Regel in die CLAUDE.md.
+
+Stufe 3 (**Ausnahme** — große Audits/Migrationen, nie Standard-Gate): **Workflow-Verify.** Das Muster des
+Claude-Code-Teams: Fan-out über Befunde → **je Befund eine adversariale Prüfung aus mehreren Perspektiven**
+→ Filter → nur bestätigte Befunde ans Verdict. Der Orchestrierungs-Code ist deterministisch (eine for-Schleife
+vergisst keinen Befund), die Prüfung ist agentisch. Mitgeliefertes Beispiel: `/deep-research`. Eigener Aufruf:
+*„use a workflow: audit X, adversarially verify each finding before reporting it"* — Opt-in, zählt voll gegen
+das Plan-Limit, Richtwert <15 Agenten; bewährte Runs per `s` im `/workflows`-View als Command speichern
+(`references/power-features.md` §9b).

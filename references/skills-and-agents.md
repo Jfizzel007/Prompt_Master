@@ -15,8 +15,8 @@ Agent-Management. Gilt für das **erzeugte Projekt** und als Disziplin generell.
 ## 2) Skill-Finder (VOR dem Bauen)
 Bevor ein neuer Skill/Agent entsteht, der Reihe nach prüfen:
 1. Reicht ein **Claude-Code-Primitive**? → nichts bauen.
-2. Gibt es ein **Built-in**? `/code-review`, `/security-review`, `/simplify`, `/verify`, `/run`,
-   `/deep-research`, `/fewer-permission-prompts`, `/loop`, `/init` … (Liste:
+2. Gibt es ein **Built-in**? `/code-review`, `/security-review`, `/simplify`, `/run`, `/deep-research`,
+   `/design`, `/fewer-permission-prompts`, `/loop`, `/schedule`, `/skill-doctor`, `/init` … (Liste:
    `references/power-features.md` §11) → nichts bauen, in der Projekt-CLAUDE.md referenzieren.
 3. Gibt es schon einen **passenden Skill**? Suchen in:
    - global: `~/.claude/skills/`
@@ -71,7 +71,8 @@ Struktur (schlank halten):
 - **Rückgabe-Vertrag in jeden Agenten:** Geändert · Verifiziert (wörtlich) · Annahmen · Offenes —
   schützt gegen die häufigste Fehlerquelle (Orchestrator↔Subagent-Bruch, V2/F2).
 - **Modell & Effort pro Agent** gemäß `references/capability-rubric.md`: Default `high`,
-  Review/höchste Denkleistung → **`max`**, **`xhigh` meiden**. Eskalation auf Opus bei Gate-Fail.
+  Review/höchste Denkleistung → **`max`**, Coding-lastige Builder dürfen **`xhigh`** (Stand siehe
+  Rubrik). Eskalation auf Opus bei Gate-Fail.
 - **Constraints technisch durchsetzen:** z. B. Reviewer `tools: Read, Grep, Glob, Bash` → kann nicht
   editieren (echter „frischer Blick"). So wird Hygiene erzwungen, nicht nur erbeten.
 - Da stärkere Modelle mehr selbst können: im Zweifel **Subagents streichen** und Fähigkeit in den
@@ -81,8 +82,11 @@ Struktur (schlank halten):
 Häufiger Fehler: **jeder Agent liest alle Regeln/Lessons** → Kontext-Verschmutzung, widersprüchliche
 Vorgaben, mehr Fehler. So wird es vermieden:
 - **Regel-Zuordnung:**
-  - **projektweite** Regeln (Konventionen, Gate, Routing) → Projekt-`CLAUDE.md` (bewusst für alle).
+  - **projektweite** Regeln (Konventionen, Gate, Routing) → Projekt-`CLAUDE.md` (bewusst für alle, <200 Zeilen).
   - **rollen-spezifische** Regeln → **nur** in die jeweilige `.claude/agents/<name>.md` (builder ≠ reviewer).
+  - **bereichs-/pfadspezifische** Regeln → **`.claude/rules/<thema>.md` mit `paths:`-Frontmatter** — der
+    Harness lädt sie nur, wenn Claude passende Dateien liest (nativ, ohne Selektion durch den Orchestrator;
+    Syntax: `references/power-features.md` §4b).
   - Lessons → `vault/lessons/` mit `area:`/`tags:` (Bereich/Rolle).
 - **Selektive Weitergabe:** Der Orchestrator übergibt einem Subagenten **nur**: (a) seinen Auftrag,
   (b) die für **seine Rolle/seinen Task** relevanten Regeln + Lessons + Dateien. **Niemals** den ganzen

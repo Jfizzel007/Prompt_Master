@@ -1,18 +1,19 @@
 # Phase 2 — Orchestrierung & Modell-Routing
 
-**Ziel:** Den Bau so aufsetzen, dass **Opus 4.8 orchestriert** und Routine an **Sonnet-5-Subagenten**
+**Ziel:** Den Bau so aufsetzen, dass **Opus orchestriert** und Routine an **Sonnet-Subagenten**
 delegiert wird — mit Verifikations-Gates, die bei Bedarf auf Opus eskalieren. Das ist die
 "Hierarchie für das Können". *(Sonnet 5 erreicht bei Coding nahezu Opus-Qualität — die Delegations-
-Schwelle darf großzügiger sein als früher; Modell-Stand: `references/capability-rubric.md`.)*
+Schwelle darf großzügiger sein als früher; Modell-Stand + Aliasse-Regel: `references/capability-rubric.md`.)*
 
 ## Rollen
-- **Orchestrator = Haupt-Loop (Opus 4.8, `claude-opus-4-8`).** Plant, zerlegt, delegiert, **verifiziert**,
+- **Orchestrator = Haupt-Loop (`opus` → Opus 5, Stand 2026-09-07).** Plant, zerlegt, delegiert, **verifiziert**,
   trifft Entscheidungen, schreibt Lessons. Behält den Überblick — füllt sein Kontextfenster nicht mit
   Detailarbeit, die ein Subagent erledigen kann.
-- **Subagenten = delegierte Tasks.** Per Task-/Agent-Tool gespawnt, **Modell pro Task wählbar**:
-  - `sonnet` (`claude-sonnet-5`) → gut spezifizierte Routine UND normales Coding (Boilerplate, mechanische Edits, Recherche, Tests, Standard-Features).
-  - `opus` (`claude-opus-4-8`) → schwierige/mehrdeutige/risikoreiche Tasks oder **Eskalation** nach Gate-Fail.
-  - `haiku` (`claude-haiku-4-5`) → sehr einfache, hochvolumige Mini-Tasks (optional).
+- **Subagenten = delegierte Tasks.** Per Task-/Agent-Tool gespawnt, **Modell pro Task wählbar** (im
+  Frontmatter **nur Aliasse** — sie folgen dem jeweils aktuellen Modell):
+  - `sonnet` (→ Sonnet 5) → gut spezifizierte Routine UND normales Coding (Boilerplate, mechanische Edits, Recherche, Tests, Standard-Features).
+  - `opus` (→ Opus 5) → schwierige/mehrdeutige/risikoreiche Tasks oder **Eskalation** nach Gate-Fail.
+  - `haiku` (→ Haiku 4.5) → sehr einfache, hochvolumige Mini-Tasks (optional).
 
 > Der Haupt-Loop kann sein eigenes Modell nicht mitten im Task wechseln. Routing passiert deshalb über
 > **Subagenten mit Modell-Override** + die Entscheidung des Orchestrators, was er selbst (Opus) macht
@@ -62,8 +63,10 @@ Definitionen kommen in `<projekt>/.claude/agents/` (eine Datei pro Agent). **Age
 (`low/medium/high/xhigh/max` — überschreibt Session-Effort), **`tools:`** (Allowlist) bzw.
 `disallowedTools:`. Body = rollen-spezifische Regeln. **Beispiel-Vorlagen:**
 `templates/agents/builder.md` + `reviewer.md` → in den Zielordner nach `.claude/agents/` kopieren &
-anpassen. Default-Effort `high`, Review → `max`; bei Coding-lastigen Buildern ist `xhigh` inzwischen
-legitim (auf Opus 4.8/Sonnet 5 offiziell empfohlen). Wenige, scharf umrissen.
+anpassen. Default-Effort `high`, Review → `max`; bei Coding-lastigen Buildern ist `xhigh` legitim
+(Opus 5/Sonnet 5). Wenige, scharf umrissen. **Bereichs-Konventionen** (Frontend/Backend/Datenzone) nicht
+in die Agent-Datei, sondern als path-scoped **`.claude/rules/`** (`power-features.md` §4b) — laden nur, wenn
+Claude dort arbeitet.
 
 **Kontext-Hygiene bei Delegation (wichtig):** Gib jedem Subagenten **nur** seinen Auftrag + die für
 **seine Rolle / `area`** relevanten Regeln, Lessons und Dateien — **nicht** den ganzen Vault, alle

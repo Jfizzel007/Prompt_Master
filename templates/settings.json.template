@@ -1,6 +1,10 @@
 // HINWEIS (Schablone, vor Gebrauch füllen): Bei Modus "lokal-only / kein Git" (sensible Privatdaten —
 // siehe references/phase-1-scaffold.md §4b) die git-Allows UNTEN entfernen und stattdessen die
-// Verify-Allow behalten; Versionierung läuft dann über vault/log.md. Diese Kommentarzeilen löschen.
+// Verify-Allow behalten; Versionierung läuft dann über vault/log.md.
+// AUTO MODE (Start-Default auf Pro/Max/Team seit v2.1.228 / Windows v2.1.233): "deny" ist die tragende
+// Schutzschicht — Deny-Regeln greifen in JEDEM Modus. NIE "defaultMode" hier setzen: "auto"/"bypassPermissions"
+// wirken aus Projekt-Settings nicht, und die VS-Code-Extension liest Projekt-Settings für den Startmodus gar
+// nicht (references/power-features.md §4). Diese Kommentarzeilen vor dem Speichern löschen.
 {
   "permissions": {
     "allow": [
@@ -15,6 +19,10 @@
     "deny": [
       "Read(.env*)",
       "Read(**/secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Edit(.env*)",
+      "Write(.env*)",
       "Bash(git push --force*)"
     ]
   },

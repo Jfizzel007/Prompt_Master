@@ -6,8 +6,8 @@ Arbeite den nächsten offenen Schritt aus `PLAN.md` ab. Du bist der **Orchestrat
 CLAUDE.md „Modell-Routing"). Ablauf:
 
 1. **Schritt holen:** Erster `[ ]`-Schritt in `PLAN.md` → auf `[~]` setzen. Lies `spec.md`-Abschnitt
-   und **nur** die zur `area` passenden Lessons aus `vault/lessons/`. Bei mehrteiligem Schritt:
-   To-do-Liste anlegen.
+   und **nur** die zur `area` passenden Lessons aus `vault/lessons/`. Bei sehr langem, mehrteiligem
+   Schritt optional eine To-do-Liste (nicht zwingend — Ziel + Gate reichen dem Modell meist).
 2. **Routing:** Klar spezifiziert & mechanisch → an `builder`-Subagent (Sonnet) delegieren.
    Mehrdeutig/architektonisch/risikoreich → selbst (Opus) lösen, ggf. erst Plan-Mode.
    Im Delegations-Prompt: Auftrag + Gate + relevante Dateien + relevante Lessons — **nicht** mehr.

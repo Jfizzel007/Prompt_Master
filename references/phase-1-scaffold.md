@@ -41,7 +41,8 @@ Ollama oder eine Fremd-API) — gleiche CLAUDE.md, Commands, Tools? Dann gilt zu
   nur per **Start-Skript** — Tür A (echtes Claude) bleibt für Wartung/Testat sauber. Troubleshooting-
   Eintrag für „vergessene dauerhafte Umleitung" vorsehen (kapert sonst alle Sessions).
 - **Brücke = dünnster Sanitizer:** Erst prüfen, was der Runtime **nativ** kann (LM Studio spricht
-  `/v1/messages` nativ — verifiziert 2026-07-08, neu stempeln!). Nur das Delta sanitizen (Praxis-Fall:
+  `/v1/messages` nativ — zuletzt verifiziert 2026-07-08; beim nächsten Modus-C-Lauf gegen die aktuelle
+  LM-Studio-Version neu prüfen). Nur das Delta sanitizen (Praxis-Fall:
   System-Messages **mitten** im Verlauf → `user` umbenennen; Chat-Templates sind strenger als APIs).
   Stdlib, im Projekt, **gegen Mock getestet** ausliefern.
 - **Verify mit REALER Request-Form:** Stufen-Skript (Server → Chat → Tool-Call → Proxy); die
@@ -74,8 +75,9 @@ Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
   tests/                 # bzw. verify/ (Phase 2)
   vault/                 # Obsidian-Vault (Phase 3) — langes Gedächtnis
   .claude/
-    settings.json        # aus templates/settings.json.template: Permissions + Hooks
+    settings.json        # aus templates/settings.json.template: Permissions (deny = harte Schicht) + Hooks
     commands/            # aus templates/commands/: next/gate/lesson/dream/handover
+    rules/               # optional: bereichs-/pfadspezifische Regeln mit paths:-Frontmatter (power-features §4b)
     skills/              # projekt-eigene Skills (nur bei Bedarf, Phase 2)
     agents/              # aus templates/agents/: builder/reviewer (+ researcher bei Bedarf)
   .gitignore             # projekttypgerecht
@@ -86,8 +88,11 @@ Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
 
 ## Schritt 4 — Kern-Dateien schreiben
 1. **`spec.md`** — die in Phase 0 erarbeitete Spec, aus `templates/spec.md.template` (Platzhalter füllen).
-2. **`CLAUDE.md`** — aus `templates/project-CLAUDE.md.template`, Platzhalter `{{...}}` füllen
-   (Projektname, Tech-Stack, Konventionen, Verifikations-Befehl, Routing-Hinweis, Vault-Pfad).
+2. **`CLAUDE.md`** — aus `templates/project-CLAUDE.md.template`, alle Platzhalter füllen:
+   `{{PROJEKTNAME}}` · `{{EIN_SATZ_ZIEL}}` · `{{PROJEKTTYP}}` · `{{TECH_STACK}}` · `{{CODE_KONVENTIONEN}}` ·
+   `{{VERIFY_BEFEHL}}` (3×) · `{{SENSIBLE_PFADE}}` (projektspezifische Deny-Pfade wie `_rohdaten/`,
+   `akte/` — dieselben wie in `settings.json`; gibt es keine: „keine weiteren"). Routing/Vault-Abschnitte
+   sind vorgefüllt (Aliasse `opus`/`sonnet`) und bleiben stehen.
 3. **`PLAN.md`** — aus `templates/PLAN.md.template`: MVP in **kleine, verifizierbare Schritte**
    zerlegen (jeder Schritt mit klarem Erfolgskriterium → Hill-Climbing-fähig; wo möglich eine
    Probe abseits des Happy Path). **Vom Scaffold bereits verifizierte Schritte** (Boot/Gate grün,
@@ -98,8 +103,10 @@ Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
    `templates/vault/`, `purpose.md`/`index.md` mit Projektinfos füllen).
 5. **`.claude/settings.json`** — aus `templates/settings.json.template`: `{{VERIFY_BEFEHL}}`/
    `{{BUILD_BEFEHL}}` durch die echten Projekt-Befehle ersetzen (→ autonomer Lauf ohne
-   Permission-Stopps), Secrets-Deny anpassen. Formatter-Hook: echten Befehl eintragen **oder den
-   ganzen `hooks`-Block entfernen** (kein Platzhalter-Müll hinterlassen!). Windows-tauglich halten.
+   Permission-Stopps), Secrets-Deny **projektspezifisch erweitern** (Auto Mode ist Start-Default — Deny ist
+   die tragende Schutzschicht, greift in jedem Modus). **Kein `defaultMode`** ins Projekt schreiben (wirkt
+   nicht; `power-features.md` §4). Formatter-Hook: echten Befehl eintragen **oder den ganzen `hooks`-Block
+   entfernen** (kein Platzhalter-Müll hinterlassen!). Windows-tauglich halten.
 6. **`.claude/commands/`** — die 5 Commands aus `templates/commands/` kopieren und in
    `next.md`/`gate.md` projektspezifische Stellen prüfen (Verify-Befehl wird aus CLAUDE.md gelesen
    — meist 1:1 kopierbar).
