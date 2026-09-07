@@ -47,15 +47,15 @@ scaffolden, und das Zielprojekt ist so aufgesetzt, wie man es von Hand nur mit v
 
 ```mermaid
 flowchart LR
-    A[Idee des Users] --> B["Phase 0 · Intake\nInterview → bestätigte Spec"]
-    B --> C["Phase 1 · Scaffold\nZielordner, Struktur, Git"]
-    C --> D["Phase 2 · Orchestration\nModell-Routing, Gates, Agenten"]
-    D --> E["Phase 3 · Memory\nObsidian-Vault, Lessons"]
-    E --> F{Smoke-Test\nfrischer read-only Agent}
+    A["Idee des Users"] --> B["Phase 0 · Intake<br/>Interview → bestätigte Spec"]
+    B --> C["Phase 1 · Scaffold<br/>Zielordner, Struktur, Git"]
+    C --> D["Phase 2 · Orchestration<br/>Modell-Routing, Gates, Agenten"]
+    D --> E["Phase 3 · Memory<br/>Obsidian-Vault, Lessons"]
+    E --> F{"Smoke-Test<br/>frischer read-only Agent"}
     F -- FAIL --> C
-    F -- PASS --> G[Übergabe:\neigenständiges Projekt]
+    F -- PASS --> G["Übergabe:<br/>eigenständiges Projekt"]
     G --> H["/retro → Meta-Vault"]
-    H -. Muster ≥ 2× bewährt .-> I[fest in Methodik einbauen]
+    H -. "Muster ≥ 2× bewährt" .-> I["fest in Methodik einbauen"]
     I -.-> B
 ```
 
@@ -112,13 +112,13 @@ Das Alleinstellungsmerkmal: Prompt Master wendet seine Methodik auf sich selbst 
 
 ```mermaid
 flowchart TD
-    R[Lauf beendet] --> S[Smoke-Test: frischer Agent prüft den Output]
+    R["Lauf beendet"] --> S["Smoke-Test: frischer Agent prüft den Output"]
     S --> T["/retro: Reibung, User-Feedback, Smoke-Befunde"]
-    T --> L[meta/lessons/ · eine Erkenntnis je Datei, mit area]
-    L --> X[meta/index.md + meta/log.md]
-    X --> P{Muster ≥ 2× aufgetreten?}
-    P -- ja --> M[fest in references/ oder templates/ einbauen\nLesson im Index als „eingebaut" markieren]
-    P -- nein --> N[Lesson bleibt Merkzettel]
+    T --> L["meta/lessons/ · eine Erkenntnis je Datei, mit area"]
+    L --> X["meta/index.md + meta/log.md"]
+    X --> P{"Muster ≥ 2× aufgetreten?"}
+    P -- ja --> M["fest in references/ oder templates/ einbauen<br/>Lesson im Index als eingebaut markieren"]
+    P -- nein --> N["Lesson bleibt Merkzettel"]
 ```
 
 Der Meta-Vault (`meta/`) ist die versionierte Geschichte des Werkzeugs: 29 Lessons, 13 Log-Einträge
