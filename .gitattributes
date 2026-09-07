@@ -1,0 +1,5 @@
+# Einheitliche Zeilenenden im Repo (LF); Windows-Checkout bleibt LF, keine CRLF-Warnungen mehr.
+* text=auto eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.template text eol=lf

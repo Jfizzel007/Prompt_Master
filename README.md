@@ -1,306 +1,212 @@
-# 🛠️ Prompt Master — der Projekt-Aufsetzer für Claude Code
+# Prompt Master
 
-> **Aus einer Idee wird ein fertig eingerichtetes, eigenständiges Claude-Code-Projekt.**
-> Der Prompt Master interviewt dich, schreibt eine Spec, legt im Zielordner alles an
-> (CLAUDE.md, Plan, Ordnerstruktur, Obsidian-Vault, Agents, Modell-Routing, Git) — und übergibt
-> ein Projekt, das **ab Sekunde 1 selbstständig weiterläuft**.
+**Ein Meta-Werkzeug für Claude Code: Aus einer Projektidee entsteht per Interview ein vollständig
+eingerichtetes, eigenständig weiterarbeitendes Projekt — mit Spec, Plan, Verifikations-Gates,
+Modell-Routing, Agenten und einem Obsidian-Gedächtnis. Und das Werkzeug lernt aus jedem eigenen Lauf.**
 
-Der Prompt Master ist ein **Meta-Werkzeug**: Er baut nicht *dein* Projekt im eigenen Ordner, sondern
-**richtet ein anderes Projekt optimal ein**. Danach öffnest du den Zielordner in einer neuen Session
-und sagst einfach „mach weiter" — der Rest ist eingebaut.
+> *English summary:* Prompt Master is a methodology-as-code scaffolder for Claude Code. It interviews
+> the user, writes a spec, and generates a self-contained project (instructions, plan with
+> verification gates, model routing, agent roster, Obsidian knowledge vault, git). It applies its own
+> methodology to itself: every run is smoke-tested and retrospected into a meta-vault, and recurring
+> lessons are promoted into the methodology files. Everything is plain Markdown and JSON — no runtime,
+> no dependencies.
 
----
-
-## 📑 Inhalt
-- [Das Problem, das er löst](#-das-problem-das-er-löst)
-- [Warum der Prompt Master so gut ist](#-warum-der-prompt-master-so-gut-ist)
-- [Was er konkret kann](#-was-er-konkret-kann)
-- [So benutzt du ihn (Schritt für Schritt)](#-so-benutzt-du-ihn)
-- [Die 4 Phasen im Detail](#-die-4-phasen-im-detail)
-- [Was im Zielordner entsteht](#-was-im-zielordner-entsteht)
-- [Der Selbstverbesserungs-Loop](#-der-selbstverbesserungs-loop-das-besondere)
-- [Projekt-Commands](#-die-commands-im-erzeugten-projekt)
-- [Architektur & Aufbau](#-architektur--aufbau-dieses-ordners)
-- [Wissensgrundlage](#-worauf-das-alles-fußt-die-wissensgrundlage)
-- [FAQ](#-faq)
+![Claude Code](https://img.shields.io/badge/Claude_Code-2.1.26x-blue) ![Markdown only](https://img.shields.io/badge/runtime-none%20%7C%20Markdown%20%2B%20JSON-lightgrey) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-in%20use%2C%20evolving-orange)
 
 ---
 
-## 🎯 Das Problem, das er löst
-
-Die meisten Claude-Code-Projekte starten chaotisch: kein Plan, keine Spec, kein Gedächtnis, keine
-Verifikation. Nach ein paar Sessions weiß niemand mehr, **warum** etwas so gebaut wurde, Claude
-wiederholt alte Fehler, der Kontext quillt über, und „mach es besser" führt ins Leere.
-
-Anthropics eigenes Applied-AI-Team hat in sechs Workshop-Talks gezeigt, **wie man es richtig macht**:
-Interview statt Raten, Evals statt Bauchgefühl, Skills statt Mega-Prompts, sparsame Subagenten,
-Verifikation ins Artefakt, ein wachsendes Gedächtnis. Das ist alles bekannt — aber **kaum jemand setzt
-es konsequent von Anfang an um**, weil es Disziplin und Wissen über viele kleine Claude-Code-Features
-erfordert.
-
-**Genau das automatisiert der Prompt Master.** Er gießt diese Best Practices in ein reproduzierbares
-Setup — einmal interviewen, einmal scaffolden, und dein Projekt ist von Tag 1 an „so aufgesetzt, wie
-es die Profis machen".
+## Inhalt
+1. [Das Problem](#1-das-problem)
+2. [Die Lösung in einem Bild](#2-die-lösung-in-einem-bild)
+3. [Was ein erzeugtes Projekt bekommt](#3-was-ein-erzeugtes-projekt-bekommt)
+4. [Design-Prinzipien](#4-design-prinzipien)
+5. [Selbstverbesserung: das Werkzeug lernt](#5-selbstverbesserung-das-werkzeug-lernt)
+6. [Aufbau dieses Repositories](#6-aufbau-dieses-repositories)
+7. [Benutzung](#7-benutzung)
+8. [Arbeitsweise und KI-Einsatz](#8-arbeitsweise-und-ki-einsatz)
+9. [Stand, Grenzen, Roadmap](#9-stand-grenzen-roadmap)
+10. [Lizenz](#10-lizenz)
 
 ---
 
-## 🌟 Warum der Prompt Master so gut ist
+## 1. Das Problem
 
-### 1. Er **interviewt**, statt zu raten
-Statt dich ein Formular ausfüllen zu lassen, führt er ein echtes Gespräch — frei beschreiben lassen,
-zurückspiegeln, gezielt offen nachfragen (nach **Vergleichen, Beispielen, Bildern**). Das folgt der
-*Bitter Lesson*: Das Modell holt Anforderungen besser aus dir heraus, als du sie vorab formulieren
-kannst. Multiple-Choice nur dort, wo es wirklich ein Entweder-oder ist. → Ergebnis: eine **echte
-Spec**, die du bestätigst, bevor irgendetwas gebaut wird.
+Projekte mit KI-Coding-Agenten starten meist ohne Spec, ohne Plan, ohne Verifikation und ohne
+Gedächtnis. Nach wenigen Sessions weiß niemand mehr, *warum* etwas so gebaut wurde; der Agent
+wiederholt alte Fehler; der Kontext quillt über; „mach es besser" führt ins Leere.
 
-### 2. Er baut **schlank und verifizierbar**
-Jeder PLAN-Schritt hat ein **Gate** (ein prüfbares Erfolgskriterium). Nichts gilt als „fertig", bevor
-es nicht grün ist. QA ist eine **Bug-Jagd, kein Bestätigungsschritt** („Nimm an, es gibt Probleme —
-finde sie."). Reviews liefern **erst Befunde, dann Verdict** (weil LLMs autoregressiv sind und sonst
-ihre eigene Note nur noch rationalisieren).
+Die Gegenmittel sind bekannt und von Anthropics Applied-AI-Team öffentlich beschrieben: Interview
+statt Raten, Evals statt Bauchgefühl, Progressive Disclosure statt Mega-Prompts, sparsame Subagenten,
+Verifikation ins Artefakt, ein wachsendes Gedächtnis. Sie werden nur selten **konsequent von Tag 1**
+umgesetzt, weil das Disziplin und Detailwissen über viele kleine Harness-Features verlangt.
 
-### 3. Er nutzt **intelligentes Modell-Routing** (spart Geld, hält Qualität)
-- **Opus orchestriert** (Alias `opus` → aktuell Opus 5) — plant, delegiert, verifiziert, entscheidet.
-- **Sonnet-Subagenten** (`sonnet` → Sonnet 5) erledigen klar spezifizierte Routine und normales Coding.
-- Bei einem **gescheiterten Gate eskaliert** der Subtask automatisch auf Opus.
-- „Effizienz vor roher Power": erst billig versuchen, gezielt eskalieren.
+**Prompt Master gießt diese Praxis in ein reproduzierbares Setup.** Einmal interviewen, einmal
+scaffolden, und das Zielprojekt ist so aufgesetzt, wie man es von Hand nur mit viel Erfahrung schafft.
 
-### 4. Er gibt dem Projekt ein **Gedächtnis** (Obsidian-Vault)
-Entscheidungen, Lessons-Learned und Referenzen landen in einem **Obsidian-kompatiblen Markdown-Vault**
-— mit `area`-Scoping, Wikilinks und einem Index. Der eingebaute **`/dream`-Befehl** pflegt diesen Vault
-(dedupliziert, prüft Staleness, baut den Index neu) — das lokale Pendant zu Anthropics „Dreaming".
+## 2. Die Lösung in einem Bild
 
-### 5. Er hält den **Kontext sauber**
-Jeder Subagent bekommt **nur** seinen Auftrag + die für seine Rolle/`area` relevanten Regeln und
-Lessons — nie den ganzen Vault. Das verhindert die häufigste Fehlerquelle: widersprüchlicher,
-überfüllter Kontext (der wie ein Modellfehler aussieht, aber keiner ist).
+```mermaid
+flowchart LR
+    A[Idee des Users] --> B["Phase 0 · Intake\nInterview → bestätigte Spec"]
+    B --> C["Phase 1 · Scaffold\nZielordner, Struktur, Git"]
+    C --> D["Phase 2 · Orchestration\nModell-Routing, Gates, Agenten"]
+    D --> E["Phase 3 · Memory\nObsidian-Vault, Lessons"]
+    E --> F{Smoke-Test\nfrischer read-only Agent}
+    F -- FAIL --> C
+    F -- PASS --> G[Übergabe:\neigenständiges Projekt]
+    G --> H["/retro → Meta-Vault"]
+    H -. Muster ≥ 2× bewährt .-> I[fest in Methodik einbauen]
+    I -.-> B
+```
 
-### 6. Er ist **eigenständig nach der Übergabe**
-Die erzeugte `CLAUDE.md` enthält einen „▶ Weitermachen"-Abschnitt. Du öffnest den Zielordner, sagst
-„mach weiter" oder `/next` — das Projekt **weiß selbst**, was zu tun ist. Kein externes Werkzeug nötig.
+Der Prompt Master baut das Projekt **nicht im eigenen Ordner**. Er schreibt in einen vom User
+bestätigten Zielordner und übergibt. Danach genügt im Zielordner ein „mach weiter" oder `/next`:
+Die erzeugte `CLAUDE.md` enthält alles, was die nächste Session wissen muss.
 
-### 7. **Er verbessert sich selbst** ⭐
-Das Alleinstellungsmerkmal: Der Prompt Master wendet seine eigene Methodik **auf sich selbst** an. Er
-führt einen **Meta-Vault** über seine eigenen Läufe, testet seinen Output mit einem frischen Subagenten
-(„Claude B testet"), und lernt per **`/retro`** aus jeder Reibung. Über die Zeit wird er nicht nur
-erinnerungsreicher, sondern **strukturell besser** — bewährte Erkenntnisse wandern fest in seine
-Methodik. → [Details unten](#-der-selbstverbesserungs-loop-das-besondere).
-
----
-
-## 🧰 Was er konkret kann
-
-| Fähigkeit | Was das heißt |
-|---|---|
-| **Gesprächiges Intake** | Interviewt dich, bis eine bestätigte Spec steht — fragt aktiv nach Beispielen/Vergleichen/Bildern. |
-| **Vollständiges Scaffolding** | Legt im Zielordner die komplette Projektstruktur an (Code-Hierarchie, Configs, Vault, Git). |
-| **Modell-Routing** | Richtet Opus-Orchestrator + Sonnet-Subagenten + Eskalations-Gates ein. |
-| **Verifikations-Gates** | Jeder Plan-Schritt bekommt ein maschinell/visuell prüfbares Erfolgskriterium. |
-| **Agent-Roster** | Baut bei Bedarf `builder` / `reviewer` / `researcher` mit passendem Modell, Effort & Tool-Limits. |
-| **Obsidian-Vault** | Erstellt das lange Gedächtnis (Decisions, Lessons, Sources, Index, `/dream`-Pflege). |
-| **Custom Commands** | `/next` `/gate` `/lesson` `/dream` `/handover` — die reproduzierbare Arbeitsschleife. |
-| **Hooks & Permissions** | `.claude/settings.json` mit Auto-Format, Secrets-Schutz und Allowlist für autonome Läufe. |
-| **Git ab Tag 1** | Initialisiert ein Repo, Regel: Commit nach jedem bestandenen Gate. |
-| **Skill-/Tool-Disziplin** | Built-ins zuerst, dann Primitives, Skills nur bei wiederkehrendem Bedarf — gegen Wildwuchs. |
-| **Selbst-Lernen** | Meta-Vault + Smoke-Test + `/retro` → lernt aus eigenen Läufen. |
-
----
-
-## 🚀 So benutzt du ihn
-
-1. **Öffne diesen Ordner** (`Prompt_Master`) in VSCode.
-2. Starte eine **neue Claude-Code-Session**. Empfehlung: **Fable 5.1** (`/model fable`; im Max-Abo bis 50 % des
-   Wochenlimits enthalten, im Pro-Abo nur gegen Credits) oder **Opus 5** (`/model opus`), **Auto Mode** (Default),
-   **`/effort high`**.
-3. Claude lädt automatisch die `CLAUDE.md` und wird zum **Prompt Master**.
-   *(Falls nicht: sag „lies die CLAUDE.md in diesem Ordner".)*
-4. **Beschreib dein Projekt** in eigenen Worten. Er fragt gesprächig nach, fasst die **Spec** zusammen
-   und lässt sie dich bestätigen.
-5. Er fragt nach dem **Zielordner** → du gibst ihn an → er **erstellt dort alles**.
-6. **Öffne den Zielordner** in einer neuen Session und sag „mach weiter" oder `/next`.
-   Den `vault/`-Ordner öffnest du in Obsidian als neuen Vault.
-
-> Wenn du den Prompt Master **nicht** nutzt, ist Claude einfach ganz normal — dieses System wirkt
-> **nur**, wenn du in diesem Ordner arbeitest.
-
----
-
-## 🧭 Die 4 Phasen im Detail
-
-| Phase | Was passiert | Output |
-|---|---|---|
-| **0 — Intake** | Gesprächiges Interview, bis die Spec steht. Frei beschreiben → zurückspiegeln → gezielt offen nachfragen → bestätigen. | `spec.md` (bestätigt) |
-| **1 — Scaffold** | Zielordner klären & prüfen → Tech festziehen → Hierarchie + Kern-Dateien anlegen → Git initialisieren. | Komplette Projektstruktur |
-| **2 — Orchestration** | Modell-Routing (Opus↔Sonnet), Verifikations-Gates, Agent-Roster, Rückgabe-Vertrag für Subagenten. | Routing-Policy, Agents, Gates |
-| **3 — Memory** | Obsidian-Vault aufsetzen, Lessons-/Decisions-Disziplin, `/dream`-Pflege. | `vault/` (Obsidian-ready) |
-| **→ Übergabe** | **Smoke-Test** des Outputs (frischer Subagent), Zusammenfassung, Übergabe, **`/retro`**. | Lauffähiges, eigenständiges Projekt |
-
-Die Methodik je Phase liegt in `references/` und wird **erst bei Phasenbeginn** gelesen
-(*progressive disclosure* — nicht alles vorab in den Kontext).
-
----
-
-## 📦 Was im Zielordner entsteht
+## 3. Was ein erzeugtes Projekt bekommt
 
 ```
-<dein-projekt>/
-  CLAUDE.md            # das "Gehirn" mit "▶ Weitermachen"-Abschnitt → Projekt läuft eigenständig
-  spec.md              # die bestätigte Spec aus Phase 0
-  PLAN.md              # MVP in kleine, je verifizierbare Schritte zerlegt (jeder mit Gate)
-  src/                 # bzw. engine-/sprachspezifische Code-Struktur
-  vault/               # Obsidian-Vault = langes Gedächtnis (decisions/lessons/sources/index/log)
+<projekt>/
+  CLAUDE.md            Projekt-Gehirn: Weitermachen-Anleitung, Gate, Routing, Sicherheit, Arbeitsweise
+  spec.md              die im Interview bestätigte Spezifikation
+  PLAN.md              MVP in kleine Schritte, jeder mit prüfbarem Erfolgskriterium (Gate)
+  vault/               Obsidian-Vault: decisions/ lessons/ sources/ index.md log.md
   .claude/
-    settings.json      # Permissions-Allowlist (autonome Gates) + Hooks (Format/Secrets-Schutz)
-    commands/          # /next /gate /lesson /dream /handover
-    agents/            # builder / reviewer / researcher (nur bei Bedarf)
-  .gitignore           # projekttypgerecht
-  + Git-Repo           # initialisiert; Commit nach jedem bestandenen Gate
+    settings.json      Permission-Allowlist für autonome Gates, Deny-Liste als harte Schutzschicht
+    commands/          /next  /gate  /lesson  /dream  /handover
+    agents/            builder (Sonnet) · reviewer (Opus, read-only) · researcher
+    rules/             optional: pfadgebundene Regeln, laden nur beim Arbeiten an passenden Dateien
+  .gitignore + Git     Commit nach jedem bestandenen Gate
 ```
 
-Ein **vollständiger Beispiel-Output** liegt zum Anschauen unter
-`<separater Projektordner>` (ein Space-Colony-Browserspiel).
-
----
-
-## 🧠 Der Selbstverbesserungs-Loop (das Besondere)
-
-Der Prompt Master predigt seinen Projekten Lessons-Learned, Hill-Climbing und `/dream` — und **wendet
-genau das auf sich selbst an**. Ohne diesen Loop würde jeder Scaffolding-Lauf bei null starten.
-
-**Woher „weiß" er, was gut/schlecht lief?** Aus drei Signalquellen:
-
-1. **Selbst-Retro** (subjektiv, sofort) — er registriert Reibung im Lauf (musstest du etwas 2× erklären?
-   Wurde die Spec abgelehnt? Passte ein Platzhalter nicht?) und hält sie per **`/retro`** fest.
-2. **Dein Feedback** (das stärkste Signal) — explizite Kritik/Lob wird wörtlich übernommen.
-3. **Smoke-Test + verzögerte Nachfrage** (objektiv) — ein **frischer, read-only Subagent** testet den
-   erzeugten Output vor der Übergabe (Vollständigkeit, keine `{{…}}`-Leichen, Konsistenz,
-   `/next`-Trockenlauf). Und beim nächsten Start fragt er: „Wie lief das letzte Projekt?"
-
-```
-Start → Meta-Lessons lesen (nicht 2× denselben Fehler machen)
-  → Phasen 0–3
-  → Übergabe: Smoke-Test (objektiv) → Befunde fixen
-  → /retro: Reibung + Feedback + Smoke-Befunde → meta/lessons/
-  → bewährt sich ein Muster ≥2× → FEST in references/templates einbauen
-```
-
-Der letzte Schritt ist der Kern: Eine Lesson ist nur ein Merkzettel — sobald sich ein Muster mehrfach
-bewährt, wird es **fest in die Methodik gebaut** und ist dann gebaut statt nur gemerkt. So wird das
-Werkzeug über Läufe **strukturell besser**.
-
-Gespeichert im **Meta-Vault** (`meta/`): `index.md` (Katalog), `log.md` (ein Eintrag pro Lauf),
-`lessons/` (eine Erkenntnis pro Datei). Ausgelöst über **`/retro`** + den Smoke-Test bei der Übergabe.
-Methodik: `references/self-improvement.md`.
-
----
-
-## ⌨️ Die Commands im erzeugten Projekt
-
-| Command | Zweck |
+| Baustein | Zweck |
 |---|---|
-| `/next` | Nächsten PLAN-Schritt komplett abarbeiten (Schritt → Routing → Gate → Vault → Commit). |
-| `/gate` | Verifikation + adversarialer Review des aktuellen Stands. |
-| `/lesson <text>` | Erkenntnis strukturiert in den Vault schreiben (mit `area`-Scoping). |
-| `/dream` | Vault-Pflege (dedupen, Staleness, Index neu bauen) — alle ~10 Sessions. |
-| `/handover` | Sauberer Sitzungsabschluss (Status, Log, Übergabe-Notiz). |
+| **Gate je Plan-Schritt** | Nichts gilt als fertig, bevor ein deterministischer Check grün ist; Probes abseits des Happy Path sind Pflicht. |
+| **Modell-Routing** | Opus orchestriert und verifiziert, Sonnet-Subagenten erledigen größere Routine, Eskalation auf Opus bei Gate-Fail. Nur Aliasse, keine festen Modell-IDs. |
+| **Reviewer, coverage-first** | Frischer, read-only Blick; meldet alle Befunde mit Schwere und Konfidenz, das Verdict zählt nur Gate-Befunde. |
+| **Rückgabe-Vertrag** | Jeder Subagent liefert Geändert · Verifiziert (Befehl + Ergebnis wörtlich) · Annahmen · Offenes. |
+| **Vault mit `area`-Scoping** | Lessons und Entscheidungen als eine Datei je Erkenntnis; Sessions laden nur die zum Task passenden. |
+| **`/dream`** | Vault-Pflege: dedupen, Staleness gegen den Code prüfen, Index neu bauen, Skill-Kandidaten nennen. |
 
-**Tipp:** Nach den ersten 1–2 Sessions im erzeugten Projekt **`/fewer-permission-prompts`** ausführen —
-das generiert aus echter Nutzung eine Allowlist und reduziert Permission-Stopps.
+## 4. Design-Prinzipien
 
-Im Prompt-Master-Ordner selbst gibt es zusätzlich **`/retro`** (Selbst-Retro nach einem Lauf).
+- **Progressive Disclosure.** Die `CLAUDE.md` bleibt kurz, weil sie immer geladen wird. Methodik
+  liegt in `references/` und wird erst bei Phasenbeginn gelesen. Dasselbe Prinzip bekommen die
+  erzeugten Projekte (Rules mit Pfad-Scoping, Lessons mit `area`).
+- **Verifikation vor Behauptung.** Gates sind Mini-Evals. Reviews liefern erst Befunde, dann das
+  Urteil, weil ein autoregressives Modell eine zuerst genannte Note nur noch rationalisiert.
+- **Kontext-Hygiene.** Ein Subagent bekommt seinen Auftrag, den Zweck und die für seine Rolle
+  relevanten Regeln, nie den ganzen Vault. Überfüllter, widersprüchlicher Kontext sieht aus wie ein
+  Modellfehler und ist keiner.
+- **Leitplanken aus Code, nicht aus Prosa.** Was immer gelten muss, steht in `permissions.deny`, in
+  Hooks oder in einem Validator, nicht in Großbuchstaben im Prompt.
+- **Zeitgebundene Fakten sind gestempelt.** Modelle, Preise und Harness-Features tragen ein
+  Verifikationsdatum. Ein dokumentierter Selbst-Update-Lauf erneuert sie, mit einem unabhängigen
+  Judge-Agenten als zweiter Meinung.
+- **Simplicity First, Surgical Changes.** Karpathys Regeln gelten für das Werkzeug und für alles,
+  was es erzeugt.
 
----
+## 5. Selbstverbesserung: das Werkzeug lernt
 
-## 🏗️ Architektur & Aufbau (dieses Ordners)
+Das Alleinstellungsmerkmal: Prompt Master wendet seine Methodik auf sich selbst an.
+
+```mermaid
+flowchart TD
+    R[Lauf beendet] --> S[Smoke-Test: frischer Agent prüft den Output]
+    S --> T["/retro: Reibung, User-Feedback, Smoke-Befunde"]
+    T --> L[meta/lessons/ · eine Erkenntnis je Datei, mit area]
+    L --> X[meta/index.md + meta/log.md]
+    X --> P{Muster ≥ 2× aufgetreten?}
+    P -- ja --> M[fest in references/ oder templates/ einbauen\nLesson im Index als „eingebaut" markieren]
+    P -- nein --> N[Lesson bleibt Merkzettel]
+```
+
+Der Meta-Vault (`meta/`) ist die versionierte Geschichte des Werkzeugs: 29 Lessons, 13 Log-Einträge
+(Projektläufe und Selbst-Updates), ein Index, in dem jede Lesson entweder offen oder mit Datum als
+„eingebaut" markiert ist. Beispiele für Promotionen, die daraus entstanden sind:
+
+| Wiederkehrendes Muster | Was daraus wurde |
+|---|---|
+| Vom Scaffold bereits verifizierte Plan-Schritte standen als offen | „Meilenstein 0" im PLAN-Template |
+| Projekte um bestehenden Code statt Greenfield | eigener Modus mit Bestandsschutz per Deny-Liste und Reproduktions-Gate |
+| Sensible Privatdaten, kein Git gewünscht | konsistenter „lokal-only"-Modus über Settings, Commands und Plan |
+| Ein fremdes lokales Modell soll das Harness fahren | Modus mit Brücke, Prüfstand und Leitplanken aus Code |
+| Modell- und Preisfakten veralteten in Wochen | Stempelpflicht + Selbst-Update-Lauf mit Judge-Prüfung |
+| Prompts für ältere Modelle waren zu vorschreibend | Prompting-Referenz für die Claude-5-Familie, Templates auditiert |
+
+## 6. Aufbau dieses Repositories
 
 ```
 Prompt_Master/
-  CLAUDE.md                 # das "Gehirn" — wird beim Öffnen automatisch geladen
-  references/               # Methodik je Phase (progressive disclosure — bei Bedarf gelesen)
-    phase-0-intake.md       #   gesprächiges Interview (+ Talk-Prompt-Patterns)
-    phase-1-scaffold.md     #   Zielordner + Struktur + Dateien + Git + Vault
-    phase-2-orchestration.md#   Modell-Routing + Gates + Triage + Rückgabe-Vertrag
-    phase-3-memory.md       #   Obsidian-Vault + Lessons + /dream
-    capability-rubric.md    #   Task-Typ → Modell/Effort (+ opusplan)
-    skills-and-agents.md    #   Tools/Skills/Commands/Agents finden & bauen
-    power-features.md       #   verifizierte Claude-Code-Mechanik (Hooks, Commands, CI …)
-    evals.md                #   Gates/Evals/QA-Loop/Judge-Regeln (wörtliche Patterns)
-    tool-skill-authoring.md #   wie man Skills/Tools GUT baut (Anthropic-Best-Practices)
-    self-improvement.md     #   Meta-Loop: wie der Prompt Master aus eigenen Läufen lernt
-  templates/                # Vorlagen, die in den ZIELordner geschrieben werden
-    project-CLAUDE.md.template
-    spec.md.template
-    PLAN.md.template
-    settings.json.template  #   Permissions-Allowlist + Format-Hook
-    commands/               #   /next /gate /lesson /dream /handover
-    agents/                 #   builder / reviewer / researcher
-    vault/                  #   Obsidian-Vault-Gerüst
-  meta/                     # Meta-Vault: das Gedächtnis des Prompt Masters ÜBER SICH SELBST
-    README.md · index.md · log.md · lessons/   #   gefüllt von /retro
-  .claude/
-    commands/retro.md       # Selbst-Retro des Prompt Masters
-  knowledge/                # Quelle der Best Practices (die Wissensbasis)
-  README.md                 # diese Datei
+  CLAUDE.md                     Einstieg: wird beim Öffnen des Ordners geladen, macht Claude zum Prompt Master
+  AGENTS.md                     abgeleitete Kopie der CLAUDE.md für Agenten, die AGENTS.md lesen (z. B. Codex)
+  references/                   Methodik, gelesen bei Bedarf (Progressive Disclosure)
+    phase-0-intake.md           Interview-Technik
+    phase-1-scaffold.md         Zielordner, Struktur, Git, drei Modi (Greenfield, Bestandscode, Fremdmodell)
+    phase-2-orchestration.md    Routing, Gates, Triage, Rückgabe-Vertrag
+    phase-3-memory.md           Vault, Lessons, /dream
+    capability-rubric.md        Task-Typ → Modell und Effort (gestempelt)
+    power-features.md           verifizierte Harness-Mechanik: Hooks, Permissions, Rules, Workflows, Artifacts
+    prompting-claude-5.md       wie erzeugte Prompts formuliert sein müssen
+    evals.md                    Gates als Evals, Judge-Regeln, QA-Loop
+    skills-and-agents.md        Tool-Hierarchie, Skill-Finder, Agent-Roster
+    tool-skill-authoring.md     Skills und Tools gut bauen (A baut, B testet)
+    self-improvement.md         Meta-Loop: Smoke-Test, /retro, Selbst-Update-Lauf, Promotion
+  templates/                    Vorlagen für den Zielordner (Platzhalter {{...}})
+    project-CLAUDE.md.template · PLAN.md.template · spec.md.template · settings.json.template
+    commands/  agents/  vault/
+  meta/                         Meta-Vault: Lessons, Log, Index des Werkzeugs über sich selbst
+  knowledge/                    destillierte Wissensbasis (Anthropic-Talks, Karpathy-Regeln)
+  .claude/commands/retro.md     Selbst-Retro-Command
 ```
 
-**Design-Prinzip:** Die `CLAUDE.md` ist bewusst kurz (sie wird *immer* geladen). Alle Details liegen in
-`references/` und werden **erst bei Bedarf** gelesen — exakt die *Progressive Disclosure*, die das
-System auch seinen Kindern beibringt.
+Keine Laufzeitumgebung, keine Abhängigkeiten: Das Repository besteht aus Markdown und JSON und wird
+vollständig vom Claude-Code-Harness interpretiert.
 
----
+## 7. Benutzung
 
-## 📚 Worauf das alles fußt (die Wissensgrundlage)
+1. Ordner in VS Code öffnen und eine Claude-Code-Session starten. Empfohlen: `/model opus` oder
+   `/model fable`, Auto Mode, `/effort high`.
+2. Claude lädt die `CLAUDE.md` und stellt sich als Prompt Master vor.
+3. Projekt in eigenen Worten beschreiben. Es folgt ein Interview bis zur bestätigten Spec.
+4. Zielordner nennen und bestätigen. Der Prompt Master legt dort alles an, testet den Output mit
+   einem frischen Agenten und übergibt.
+5. Zielordner in einer neuen Session öffnen, `vault/` in Obsidian öffnen, `/next` sagen.
+6. Am Ende eines Laufs im Prompt-Master-Ordner `/retro` ausführen, damit das Werkzeug lernt.
 
-Im Ordner `knowledge/` liegt die destillierte Quelle — sechs Workshop-Talks des **Applied-AI-Teams von
-Anthropic** plus ergänzende Best Practices:
+Commands im erzeugten Projekt: `/next` (nächster Schritt mit Gate) · `/gate` (Verifikation) ·
+`/lesson` (Erkenntnis in den Vault) · `/dream` (Vault-Pflege) · `/handover` (Sitzungsabschluss).
 
-- **Managed Agents** — Hände vom Gehirn trennen (Durability, Security, Latenz).
-- **Tool/Skill/Subagent** — mit menschenähnlichen Primitives starten; Tool-Hierarchie; Skills für
-  Progressive Disclosure; Subagenten sparsam; Code-Ausführung > Daten in den Kontext laden.
-- **Hill-Climbing auf Evals** — Baseline → ändern → neu messen; Claude zum Triagieren nutzen.
-- **Evals for taste** — eigene Evals statt Benchmarks; Code-/Judge-/Human-Grader; Judge: erst Gründe,
-  dann Score; QA als Bug-Jagd.
-- **Memory + Dreaming** — Filesystem-Memory + async, non-destruktives, exhaustives Dreaming.
-- **How we Claude Code** — Interview statt Überspezifikation; Specs als HTML; Verifikation agent-nativ
-  ins Artefakt; Auto Mode, Effort, Screenshots.
+## 8. Arbeitsweise und KI-Einsatz
 
-Dazu **Karpathys 4 Regeln**: Think Before Coding · Simplicity First · Surgical Changes · Goal-Driven
-Execution. Vertiefung: `knowledge/WISSENSDATENBANK-Claude-Code.md` und `knowledge/00-ZUSAMMENFASSUNG.md`.
+Dieses Repository ist mit Claude Code entwickelt worden, und zwar bewusst so, dass die Arbeit
+nachvollziehbar bleibt:
 
----
+- **Methodik vor Code.** Jede Regel im Werkzeug hat eine Begründung und eine Quelle (Anthropic-Talks,
+  offizielle Doku, eigene Läufe). Regeln ohne Prüfmechanismus werden gestrichen.
+- **Jede Änderung ist geprüft.** Größere Updates durchlaufen einen unabhängigen Judge-Agenten
+  (Faktencheck mit Belegen) und einen frischen Smoke-Test-Agenten (Konsistenz), bevor sie committet
+  werden. Die Befunde stehen in `meta/log.md`.
+- **Entscheidungen sind dokumentiert.** Was warum eingebaut, verworfen oder zurückgestellt wurde,
+  steht im Meta-Vault; die Commit-Historie folgt einem Präfix-Schema (`meta:`).
+- **Ehrlich zu Grenzen.** Zeitgebundene Aussagen tragen ein Datum; Plan-gebundene Features (Team-
+  oder Enterprise-only) sind als Ausblick markiert, nicht als Bestandteil.
 
-## ❓ FAQ
+## 9. Stand, Grenzen, Roadmap
 
-**Baut der Prompt Master mein Projekt in *diesem* Ordner?**
-Nein. Dieser Ordner ist nur das Werkzeug. Er schreibt **immer in einen separaten Zielordner**, den du
-nennst und bestätigst — nie in `Prompt_Master` selbst.
+**Stand (September 2026):** in aktiver Nutzung für eigene Projekte; 13 dokumentierte Läufe im Log;
+Methodik auf Claude Code 2.1.26x und die Claude-5-Modellfamilie aktualisiert.
 
-**Brauche ich Obsidian?**
-Nein, aber es lohnt sich. Der Vault ist reines Markdown und funktioniert auch ohne. Mit Obsidian
-bekommst du Graph-Ansicht und Wikilink-Navigation gratis dazu.
+**Grenzen:** Das Werkzeug ist auf Claude Code zugeschnitten. Andere Agenten-CLIs lesen zwar
+`AGENTS.md`, können aber Claude-spezifische Mechanik (Skills, Subagenten, Hooks) nur sinngemäß
+nutzen. Es gibt keine automatisierten Tests des Werkzeugs selbst; die Qualitätssicherung läuft über
+Smoke-Test- und Judge-Agenten je Lauf.
 
-**Welches Modell soll ich nehmen?**
-Für die Meta-Arbeit: **Fable 5.1** (sofern das Abo es trägt) oder **Opus 5**, Auto Mode, `/effort high`
-(Review/Verifikation → `max`; Coding/Agentic darf `xhigh`). Budget-Alternative: `/model opusplan` (Opus plant,
-Sonnet führt aus). Stand + Verfallsdatum: `references/capability-rubric.md`.
+**Roadmap:**
+- Paketierung als Claude-Code-Plugin (Commands, Agents, Hooks teilbar)
+- headless CI-Gates für erzeugte Projekte (`claude -p`, nightly)
+- optionale Anbindung eines Wissensgraphen an den Vault (llm_wiki)
 
-**Was, wenn die `CLAUDE.md` nicht automatisch geladen wird?**
-Sag einfach „lies die CLAUDE.md in diesem Ordner" — dann übernimmt der Prompt Master.
+## 10. Lizenz
 
-**Wird der Prompt Master wirklich besser über die Zeit?**
-Ja — sofern du `/retro` am Laufende laufen lässt. Dann sammelt er Meta-Lessons, und bewährte Muster
-wandern fest in seine Methodik. Ohne `/retro` bleibt er auf dem aktuellen Stand (verliert aber nichts).
-
----
-
-## 🔮 Späterer Ausbau
-
-- **llm_wiki** auf den `vault/` zeigen lassen → Knowledge-Graph + semantische Suche via MCP.
-- Das bewährte Setup als **Plugin** paketieren (Commands + Agents + Hooks + Skills teilbar machen).
-- **CI-Gates** via `claude -p` (headless, nightly) — siehe `references/power-features.md` §7/§12.
-
----
-
-*Gebaut aus den Best Practices der Claude-Code-Talks + Karpathys Regeln + Obsidian-Methodik.
-Der Prompt Master ist das einzige Setup, das diese Disziplin von Sekunde 1 erzwingt — und das aus
-seinen eigenen Läufen lernt.*
+MIT, siehe [LICENSE](LICENSE).
