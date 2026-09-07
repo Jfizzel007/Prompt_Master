@@ -36,6 +36,9 @@
   Frontmatter, Permissions + **Auto Mode**, `.claude/rules/`, Headless/CI, Worktrees, Workflows, Artifacts,
   Routines, Built-ins) — beim Scaffolding nutzen.
 - `references/evals.md` — Gates/Evals/QA-Loop/Judge-Regeln (mit wörtlichen Prompt-Patterns).
+- `references/prompting-claude-5.md` — **wie erzeugte Prompts formuliert sein müssen** (Fable 5.1/Opus 5/
+  Sonnet 5: Ziel + Grenzen + Grund statt Choreografie; Scope-Absatz; Belege statt Behauptungen;
+  Coverage-first-Review; Delegations-Schwelle; Fossilien-Check) — vor dem Schreiben von Agents/Commands.
 - `references/tool-skill-authoring.md` — wie man Tools/Skills/Commands **gut baut** (offizielle
   Anthropic-Best-Practices: A-baut/B-testet, Eval-zuerst, Trigger-Craft, Progressive Disclosure).
 - `references/self-improvement.md` — **Meta-Loop:** wie der Prompt Master aus eigenen Läufen lernt

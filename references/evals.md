@@ -40,6 +40,11 @@ Creator-Agent ↔ Kritiker-Agent, vor jedem Abhaken:
 > *(dt.: „Pflicht-QA: Nimm an, es GIBT Probleme — deine Aufgabe ist, sie zu finden. QA ist eine
 > Bug-Jagd, kein Bestätigungsschritt.")*
 
+Ergänzung für Claude 5 (verifiziert 2026-09-08): den Kritiker **nicht** vorfiltern lassen („nur
+Wichtiges melden") — Sonnet 5/Opus 5 befolgen das wörtlich und lassen echte Bugs unter der Schwelle
+still weg. Stattdessen **alles melden mit Schwere + Konfidenz**, Filtern im nächsten Schritt
+(`references/prompting-claude-5.md` §4).
+
 Und für visuelle/ausführbare Artefakte der zweite Teil (V4):
 > *„Rendere das Ergebnis (Bild/Screenshot/Lauf), inspiziere jedes Stück selbst, fixe die Probleme,
 > rendere neu, inspiziere neu — hör nicht auf, bevor mindestens EIN kompletter

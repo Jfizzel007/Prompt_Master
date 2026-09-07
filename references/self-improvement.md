@@ -75,7 +75,12 @@ formuliert. Darum ein eigener, wiederholbarer Lauf (2× gebraucht: 2026-07-02, 2
      Enterprise? Windows? (Artifact-Kommentare, Claude Tag, Split-Panes sind plan-/plattformgebunden.)
   6. **Sweep** über `references/` **und** `templates/` **und** `CLAUDE.md` nach Modell-IDs, Preisen,
      Versionsnummern, „meiden"-Regeln (grep) — Templates nur mit **Aliassen**, IDs nur gestempelt in Prosa.
-  7. Stempel setzen, Meta-Lessons + `meta/log.md` + `meta/index.md`, Commit `meta: Selbst-Update …`.
+  7. **Prompt-Audit der Templates:** `shared/model-migration.md` (§Behavioral shifts je Modell) und
+     `shared/prompt-audit.md` des gebündelten `claude-api`-Skills lesen → `references/prompting-claude-5.md`
+     aktualisieren → Fossilien-Check (§10 dort) über `templates/agents`, `templates/commands`,
+     `project-CLAUDE.md.template`. Der Skill trägt nicht nur Preise, sondern **wie man promptet** —
+     2026-09 zunächst übersehen.
+  8. Stempel setzen, Meta-Lessons + `meta/log.md` + `meta/index.md`, Commit `meta: Selbst-Update …`.
 
 ## Promotion: von der Lesson zur gebauten Verbesserung
 Eine Meta-Lesson ist nur ein **Merkzettel**. Sobald ein Muster **≥2×** auftrat und sich bewährt:

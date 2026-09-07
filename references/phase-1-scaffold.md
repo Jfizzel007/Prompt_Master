@@ -48,7 +48,8 @@ Ollama oder eine Fremd-API) — gleiche CLAUDE.md, Commands, Tools? Dann gilt zu
 - **Verify mit REALER Request-Form:** Stufen-Skript (Server → Chat → Tool-Call → Proxy); die
   Proxy-Stufe stellt die echte Harness-Anfrage nach (System-Block mitten im Verlauf + Tool-Schema) —
   nie nur Hello-World. Stufen-Nummern werden zur Diagnose-Sprache mit dem User.
-- **Leitplanken aus Code, nicht Prosa** (schwache Fahrer wissen Regeln, befolgen sie aber nicht):
+- **Leitplanken aus Code, nicht Prosa** (schwache Fahrer wissen Regeln, befolgen sie aber nicht — die
+  De-Prescribe-Regel aus `references/prompting-claude-5.md` gilt für Claude 5, **hier bewusst nicht**):
   🪪-Identitäts-Absatz in CLAUDE.md („DU, der Leser, BIST der Fahrer — Ich-Form") · harte Zahlen statt
   Prinzipien (>300 Zeilen → nie am Stück; **Zerlege-Skript beilegen**) · `permissions.deny` auf alle
   Originale · Runtime-Überlauf auf „Stoppen" (nie „Mitte kürzen") · Selbst-Checks decken **jedes**
@@ -90,7 +91,7 @@ Lege eine schlanke, projekttypgerechte Struktur an. Grundgerüst (anpassen):
 1. **`spec.md`** — die in Phase 0 erarbeitete Spec, aus `templates/spec.md.template` (Platzhalter füllen).
 2. **`CLAUDE.md`** — aus `templates/project-CLAUDE.md.template`, alle Platzhalter füllen:
    `{{PROJEKTNAME}}` · `{{EIN_SATZ_ZIEL}}` · `{{PROJEKTTYP}}` · `{{TECH_STACK}}` · `{{CODE_KONVENTIONEN}}` ·
-   `{{VERIFY_BEFEHL}}` (3×) · `{{SENSIBLE_PFADE}}` (projektspezifische Deny-Pfade wie `_rohdaten/`,
+   `{{VERIFY_BEFEHL}}` (2×) · `{{SENSIBLE_PFADE}}` (projektspezifische Deny-Pfade wie `_rohdaten/`,
    `akte/` — dieselben wie in `settings.json`; gibt es keine: „keine weiteren"). Routing/Vault-Abschnitte
    sind vorgefüllt (Aliasse `opus`/`sonnet`) und bleiben stehen.
 3. **`PLAN.md`** — aus `templates/PLAN.md.template`: MVP in **kleine, verifizierbare Schritte**

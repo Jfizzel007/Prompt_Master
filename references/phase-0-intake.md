@@ -44,7 +44,11 @@ Du hast **genug**, wenn du ohne Raten beantworten kannst:
   Outcome offen lassen, offene Antwortwege zulassen.
 - **Design-Richtungen (V6, wörtlich):** *„Generiere VIER verschiedene Design-Richtungen als
   anklickbare HTML-Dateien (z. B. brutalist, Tokyo-night, Fintech-clean, verspielt) — ich schaue
-  sie durch und gebe Feedback."* Bei UI-Projekten Standard, nicht Ausnahme.
+  sie durch und gebe Feedback."* Bei UI-Projekten Standard, nicht Ausnahme. **Mit Sonnet 5:** jede
+  Richtung als konkrete Vorgabe beschreiben lassen (Hintergrund-Hex / Akzent-Hex / Schrift + Einzeiler-
+  Begründung), User wählt, dann nur diese bauen — sonst fällt Sonnet in eine Standard-Optik zurück.
+  Dazu die Anti-Generik-Anweisung (keine Inter/Roboto/System-Fonts, keine Lila-Verläufe, keine
+  Baukasten-Layouts): `references/prompting-claude-5.md` §8.
 - **Pairwise bei Unentschlossenheit (V4):** Kann der User zwischen zwei Richtungen nicht wählen →
   paarweise vergleichen: „Welche der beiden ist besser **und warum**?" — liefert die Entscheidungs-
   gründe gleich mit (für `spec.md` notieren).

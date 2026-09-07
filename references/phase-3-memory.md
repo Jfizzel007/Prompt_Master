@@ -51,6 +51,9 @@ fließt — z. B. Technik/Recht/Finanzen), darf das Scaffolding **kein Wissen er
 (Meta-Lesson: `meta/lessons/fachwissen-seed-ehrlich-markieren.md`.)
 
 ## Lessons-Learned-Disziplin (das "besser werdende" Gedächtnis)
+- Anthropics Fable-Leitfaden bestätigt das Muster: Modelle arbeiten „notably better" mit einer
+  Lessons-Ablage — **eine Lesson pro Datei, Einzeiler oben**, Korrekturen *und* bestätigte Wege samt
+  Warum; nichts doppeln, was Repo/Chat schon festhält; Falsches löschen. Genau das ist `vault/lessons/`.
 - Lessons konkret & wiederverwendbar formulieren — keine Romane. **Immer `area:` setzen** (Bereich/Rolle).
 - Wiederkehrende, bewährte Muster sind Kandidaten für ein **eigenes Skill** (Skill-Selbstbau, siehe
   README "Skill-Finder/Smith") — aber nur, wenn es sich mehrfach lohnt.

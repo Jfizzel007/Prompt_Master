@@ -1,5 +1,7 @@
 <!-- ABGELEITET aus CLAUDE.md (2026-09-08) für Codex/andere Agenten, die AGENTS.md statt CLAUDE.md lesen.
-     Nicht von Hand pflegen — nach Änderungen an CLAUDE.md neu ableiten:
+     Bewusst eine Kopie statt @AGENTS.md-Import: die Identitätszeile („Du (Codex) …") muss je Agent anders
+     lauten, und die CLAUDE.md bleibt die einzige handgepflegte Quelle. Nicht von Hand pflegen — nach
+     Änderungen an CLAUDE.md neu ableiten:
      sed "s/Du (Claude)/Du (Codex)/; s/Claude B testet/Codex B testet/" CLAUDE.md > AGENTS.md  (+ diesen Kopf).
      Claude-Code-spezifische Mechanik (Skills, /retro, Agent-Tool, AskUserQuestion) gilt hier sinngemäß. -->
 # 🛠️ Prompt Master — Projekt-Aufsetzer
@@ -40,6 +42,9 @@
   Frontmatter, Permissions + **Auto Mode**, `.claude/rules/`, Headless/CI, Worktrees, Workflows, Artifacts,
   Routines, Built-ins) — beim Scaffolding nutzen.
 - `references/evals.md` — Gates/Evals/QA-Loop/Judge-Regeln (mit wörtlichen Prompt-Patterns).
+- `references/prompting-claude-5.md` — **wie erzeugte Prompts formuliert sein müssen** (Fable 5.1/Opus 5/
+  Sonnet 5: Ziel + Grenzen + Grund statt Choreografie; Scope-Absatz; Belege statt Behauptungen;
+  Coverage-first-Review; Delegations-Schwelle; Fossilien-Check) — vor dem Schreiben von Agents/Commands.
 - `references/tool-skill-authoring.md` — wie man Tools/Skills/Commands **gut baut** (offizielle
   Anthropic-Best-Practices: A-baut/B-testet, Eval-zuerst, Trigger-Craft, Progressive Disclosure).
 - `references/self-improvement.md` — **Meta-Loop:** wie der Prompt Master aus eigenen Läufen lernt

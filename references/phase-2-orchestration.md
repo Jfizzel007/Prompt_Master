@@ -21,9 +21,14 @@ Schwelle darf großzügiger sein als früher; Modell-Stand + Aliasse-Regel: `ref
 
 ## Routing-Entscheidung (pro Subtask)
 Nutze `references/capability-rubric.md`. Kurzform:
-1. Ist der Subtask **klar spezifiziert, mechanisch, niedriges Risiko**? → **Sonnet-Subagent**.
+0. **Wenige Tool-Calls** (ein paar Reads, eine Handvoll Edits, klarer Verify)? → **selbst machen.**
+   Ein Subagent kostet Kontextaufbau + Bericht; Opus 5 delegiert von sich aus zu bereitwillig
+   (`references/prompting-claude-5.md` §5).
+1. **Größeres, klar spezifiziertes, mechanisches Stück mit niedrigem Risiko**? → **Sonnet-Subagent**.
 2. **Mehrdeutig, architektonisch, sicherheitskritisch, viel Kontext nötig**? → **Opus** (selbst oder Opus-Subagent).
-3. **Trivial & repetitiv**? → ggf. **Haiku**.
+3. **Trivial & repetitiv in Masse**? → ggf. **Haiku**.
+Delegations-Prompt immer mit **Zweck** („wofür, für wen, was das Ergebnis ermöglicht") + Auftrag + Gate +
+Dateien + Lessons — einmal präzise, nicht nachbriefen; delegierte Ergebnisse nicht neu herleiten.
 
 ## Verifikations-Gate (der Eskalations-Auslöser)
 Nach **jedem** delegierten Subtask prüft der Orchestrator das Ergebnis gegen das in Phase 1 definierte
@@ -43,13 +48,17 @@ Faustregel: **Effizienz vor roher Power** — erst Sonnet versuchen, nur bei ech
 Turns mit billigem Modell sind ok, solange Qualität/Tokens stimmen.)
 
 ## Review-Subagent (zweiter Blick)
-Wer Code schreibt, soll ihn nicht selbst reviewen. Für nicht-triviale Änderungen einen
+Wer Code schreibt, soll ihn nicht selbst reviewen. Für **nicht-triviale** Änderungen einen
 **Review-Subagent** (ohne Autor-Kontext) drüberschauen lassen — Bug-Hunt-Haltung ("nimm an, es gibt
-Probleme, finde sie"), nicht Bestätigung.
-- **Kein Over-Engineering:** Der Reviewer meldet **nur** Lücken, die **Korrektheit oder die genannten
-  Anforderungen** betreffen — keine Stil-/„nice-to-have"-Vorschläge, keine Zusatz-Abstraktionen.
-  (Ein Gap-Sucher findet sonst immer etwas → unnötige Komplexität.)
+Probleme, finde sie"), nicht Bestätigung. Triviale Schritte: deterministischer Verify reicht (Opus 5
+verifiziert ohnehin selbst; ein Reviewer je Mini-Schritt ist Über-Verifikation).
+- **Coverage zuerst, Filtern danach:** Der Reviewer meldet **alle** Befunde mit Schwere (`GATE` /
+  `RISIKO` / `STIL`) und Konfidenz; das Verdict zählt nur `GATE`. Grund: „melde nur Korrektheits-
+  Probleme" lässt Claude 5 echte Bugs unter der Schwelle **still weg** (Recall sinkt). Kein
+  Over-Engineering entsteht trotzdem — der Orchestrator handelt auf `STIL` nicht.
 - Einstellung: `model: opus`, `effort: max`, **read-only** `tools: Read, Grep, Glob, Bash` (kann nicht editieren).
+- Prompt-Stil aller Agents/Commands: `references/prompting-claude-5.md` (Ziel + Grenzen + Grund statt
+  Choreografie und Druck-Sprache).
 
 ## Agent-Roster (schlank halten)
 Lege nur an, was wiederkehrt. Typische sinnvolle Rollen (Modell + Effort):

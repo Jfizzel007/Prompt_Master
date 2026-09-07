@@ -3,17 +3,17 @@
 > {{EIN_SATZ_ZIEL}}
 
 ## ▶ Weitermachen (lies das zuerst bei Session-Start in diesem Ordner)
-Dieses Projekt ist **eigenständig** — du brauchst kein externes Skill. Wenn der User „mach weiter"
-(o. Ä.) sagt: führe **`/next`** aus (= PLAN-Schritt holen → Routing → Gate → Vault → Commit).
+Dieses Projekt ist eigenständig — du brauchst kein externes Skill. Sagt der User „mach weiter"
+(o. Ä.): führe **`/next`** aus (= PLAN-Schritt holen → Routing → Gate → Vault → Commit).
 Manuell ist das: `PLAN.md` (nächster `[ ]`-Schritt) + `spec.md` + `vault/index.md` (+ `area`-relevante
-Lessons) lesen → Schritt als **Orchestrator** abarbeiten (s. „Modell-Routing") → **Gate** → bei grün
+Lessons) lesen → Schritt als Orchestrator abarbeiten (s. „Modell-Routing") → Gate → bei grün
 abhaken, committen, Decision/Lesson in `vault/`.
 
 ## Projekt-Commands (in `.claude/commands/`)
-`/next` nächster PLAN-Schritt komplett · `/gate` Verifikation + adversarialer Review ·
+`/next` nächster PLAN-Schritt komplett · `/gate` Verifikation (+ Review bei nicht-trivialen Schritten) ·
 `/lesson <text>` Erkenntnis in den Vault · `/dream` Vault aufräumen/anreichern (alle ~10 Sessions) ·
-`/handover` sauberer Sitzungsabschluss. Bei sehr langen, mehrteiligen Schritten optional eine
-To-do-Liste — meist reichen Ziel + Gate + Rückgabe-Vertrag (Arbeit auf **Ziel-Ebene**, nicht Schritt-für-Schritt).
+`/handover` sauberer Sitzungsabschluss. Arbeite auf Ziel-Ebene: Ziel + Gate + Rückgabe-Vertrag reichen
+meist; eine To-do-Liste nur bei sehr langen, mehrteiligen Schritten.
 
 ## Überblick
 - **Typ:** {{PROJEKTTYP}} · **Tech-Stack:** {{TECH_STACK}}
@@ -21,98 +21,119 @@ To-do-Liste — meist reichen Ziel + Gate + Rückgabe-Vertrag (Arbeit auf **Ziel
 
 ## Konventionen
 - {{CODE_KONVENTIONEN}}
-- Surgical Changes (nur Nötiges ändern, Stil bewahren) · Simplicity First (minimaler Code).
+- Surgical Changes (nur Nötiges ändern, Stil bewahren; chirurgisch editieren statt Dateien neu
+  schreiben) · Simplicity First (minimaler Code, keine Abstraktion für hypothetische Zukunft).
+
+## Arbeitsweise
+- **Scope ist die Lieferung.** Liefere, was der Auftrag meint — nicht stillschweigend enger, weiter oder
+  anders. Mehrdeutiges wie ein sorgfältiger Kollege lesen: Routine selbst entscheiden, nachfragen nur,
+  wenn Lesarten zu wesentlich anderer Arbeit führen. Nebenbei Gefundenes (Bug, Performance, Aufräumen)
+  wird Follow-up im Bericht, nicht Teil der Änderung. Die ganze Aufgabe liefern; was nicht geht, benennen.
+- **Belege statt Behauptungen.** Fortschritt nur berichten, wofür ein Tool-Ergebnis dieser Session
+  steht. Schlagen Tests fehl, steht der Output im Bericht; übersprungene Schritte werden genannt.
+- **Delegation lohnt sich nur bei Größe.** Wenige Tool-Calls → selbst machen. Subagenten für größere,
+  unabhängige Stücke (Builder) oder den frischen Blick (Reviewer). Einmal präzise briefen (Zweck +
+  Auftrag + Gate + Dateien + Lessons), delegierte Arbeit nicht neu herleiten.
+- **Berichte: Ergebnis zuerst.** Was ist jetzt anders, dann Details. Lesbar schlägt kurz — kürzen durch
+  Weglassen, nicht durch Kürzel oder Pfeilketten. Wer nur die letzte Nachricht liest, hat das ganze Bild.
+- **Explore → Plan → Code:** bei unklarem oder mehrdateiigem Vorgehen zuerst im Plan-Mode erkunden und
+  planen (read-only), dann umsetzen. Kleine, klare Fixes direkt.
+- **Autonome Strecken** (`/goal`, Routines, lange `/next`-Läufe ohne Zuschauer): reversible Schritte,
+  die aus dem Auftrag folgen, ausführen statt fragen; anhalten nur bei destruktiven Aktionen oder echten
+  Scope-Entscheidungen. Die Runde nicht mit einer Ankündigung („ich werde …") beenden — tun oder als
+  blockiert benennen. Beschreibt der User nur ein Problem oder denkt laut, ist die Einschätzung das
+  Ergebnis, nicht der Fix.
 
 ## Verifikation (Gate)
 Nach jeder Änderung:
 ```
 {{VERIFY_BEFEHL}}
 ```
-Erst weiter, wenn grün. Bei Fehlschlag: Ursache fixen, nicht drumherum bauen.
-- **QA = Bug-Jagd, keine Bestätigung:** „Nimm an, es gibt Probleme — finde sie." Mindestens ein
-  Check **abseits des Happy Path** (Probe). Review-Ergebnisse: **erst Befunde, dann Verdict**.
-- Bei Gate-FAIL: erst **Triage** (Root-Cause: fehlt ein Tool? Output-Struktur? Widerspruch im
-  Kontext?), dann eskalieren — nicht blind neu würfeln.
+Weiter erst bei grün. Bei Fehlschlag: Ursache fixen, nicht drumherum bauen.
+- QA ist Bug-Jagd, keine Bestätigung: „Nimm an, es gibt Probleme — finde sie." Mindestens ein Check
+  abseits des Happy Path (Probe). Review-Ergebnisse: erst Befunde (alle, mit Schwere und Konfidenz),
+  dann Verdict — nur Gate-/Korrektheits-Befunde entscheiden es.
+- Bei Gate-FAIL: erst Triage (Root-Cause: fehlt ein Tool? Output-Struktur? Widerspruch im Kontext?),
+  dann eskalieren — nicht blind neu würfeln.
 
 ## Git-Disziplin (Sicherheitsnetz)
-- **Commit nach jedem bestandenen Gate** (kleine, benannte Commits) → billiges Rollback, sauberer Diff.
+- Commit nach jedem bestandenen Gate (kleine, benannte Commits) → billiges Rollback, sauberer Diff.
 - In-Session-Rollback: Checkpoints via `Esc Esc` / `/rewind`. Beides ersetzt einander nicht.
 - Vor riskanten Experimenten: Branch (oder `claude --worktree` für Parallel-Versuche).
-- **Auto Mode blockt destruktive Git-Befehle** (`reset --hard`, `checkout -- .`, `clean -fd`, Force-Push,
+- Auto Mode blockt destruktive Git-Befehle (`reset --hard`, `checkout -- .`, `clean -fd`, Force-Push,
   `--amend` auf Gepushtes) — gewollt. Rollback = Checkpoint, Branch oder neuer Commit, nie Geschichte löschen.
 
 ## Sicherheit (Auto Mode ist Start-Default auf Pro/Max/Team; `claude -p`/CI startet Manual)
-- Ein Classifier prüft jede Aktion statt Permission-Prompts. **`.claude/settings.json` → `permissions.deny`
-  ist die harte Schutzschicht** (greift in jedem Modus): Secrets/Schlüssel (Template) + projektspezifisch:
-  {{SENSIBLE_PFADE}}. Neue sensible Pfade → dort eintragen, nicht nur hier beschreiben.
+- Ein Classifier prüft jede Aktion statt Permission-Prompts. `.claude/settings.json` → `permissions.deny`
+  ist die harte Schutzschicht (greift in jedem Modus): Secrets/Schlüssel (Template) + projektspezifisch:
+  {{SENSIBLE_PFADE}}. Neue sensible Pfade dort eintragen, nicht nur hier beschreiben.
 - Echte Freigabe-Punkte (Deploy, Push, Daten löschen) als `ask`-Regel oder klare Grenze im Chat („nicht
   pushen") — der Classifier respektiert genannte Grenzen.
-- Kein `defaultMode` in Projekt-Settings (wirkt nicht); Modus wählt der User (Shift+Tab).
+- Kein `defaultMode` in Projekt-Settings (wirkt nicht); den Modus wählt der User (Shift+Tab).
 
 ## Modell-Routing (Orchestrierung)
 - **Orchestrator (Haupt-Loop): Opus** (`/model opus` → aktuell Opus 5) — plant, delegiert, verifiziert, schreibt Lessons.
-- **Routine-Subtasks → Sonnet-Subagenten** (`model: sonnet` → Sonnet 5, nahezu Opus-Coding-Qualität);
+- **Größere Routine-Stücke → Sonnet-Subagenten** (`model: sonnet` → Sonnet 5, nahezu Opus-Coding-Qualität);
   siehe `.claude/agents/`.
 - **Schwierig/mehrdeutig oder nach Gate-Fail → Opus** (`model: opus`). Aliasse folgen dem jeweils aktuellen
   Modell — keine festen IDs eintragen. Fable (`/model fable`) nur ad hoc für die härtesten Einzelaufgaben
   (frisst Budget), nie in Agent-Dateien.
 - **Eskalation:** Gate gescheitert → Triage, dann Subtask auf Opus neu; zweimal gescheitert → anhalten + Lesson in `vault/lessons/`.
-- **Effort pro Agent** (`effort:`-Frontmatter): Default **`high`**; **Review/höchste Denkleistung → `max`**; Coding-lastige Builder dürfen **`xhigh`**. Constraints via `tools:` durchsetzen (z. B. Reviewer read-only).
+- **Effort pro Agent** (`effort:`-Frontmatter): Default `high`; Review/höchste Denkleistung → `max`;
+  Coding-lastige Builder dürfen `xhigh`. Constraints via `tools:` durchsetzen (z. B. Reviewer read-only).
 - **Rückgabe-Vertrag:** Jeder Subagent meldet strukturiert zurück: Geändert · Verifiziert (Befehl +
-  Ergebnis wörtlich) · Annahmen · Offenes. (Kommunikationsbruch = häufigste Fehlerquelle.)
-- Punktueller Denk-Boost ohne Effort-Wechsel: Wort **`ultrathink`** in den Prompt des harten Schritts.
+  Ergebnis wörtlich) · Annahmen · Offenes — der Bruch Subagent↔Orchestrator ist die häufigste Fehlerquelle.
+- Punktueller Denk-Boost ohne Effort-Wechsel: Wort `ultrathink` in den Prompt des harten Schritts.
 
 ## Tools & Skills
 - **Tool-Reihenfolge:** Claude-Code-Primitives (bash/Dateisystem/Code-Ausführung/Websuche) → Custom
-  Tools → MCP (nur bei geteiltem, governtem Bedarf). **Code-Ausführung > Daten in den Kontext laden.**
+  Tools → MCP (nur bei geteiltem, governtem Bedarf). Code-Ausführung schlägt Daten-in-den-Kontext-laden.
 - **Built-ins zuerst:** `/code-review` (Diff-Review; `ultra` = Cloud-Multi-Agent für kritische Gates) ·
   `/security-review` · `/simplify` · `/run` (App wirklich starten) · `/deep-research` · `/design`
-  (UI-Mockups) — vorhandene Skills nicht nachbauen. Nach den ersten Sessions: **`/fewer-permission-prompts`**;
+  (UI-Mockups) — vorhandene Skills nicht nachbauen. Nach den ersten Sessions: `/fewer-permission-prompts`;
   gelegentlich `/skill-doctor` (ungenutzte Skills/Kontextkosten).
 - **Artifacts** für Reports/Spec-Reviews/Mockups, die man im Browser lesen soll (Präsentationsfläche;
   Feedback kommt im Chat zurück).
 - **Skill-Finder vor Skill-Bau:** erst Built-ins + vorhandene Skills (global `~/.claude/skills/`,
-  projekt `.claude/skills/`) und Primitives prüfen. Neuen Skill nur bei **wiederkehrendem** Bedarf
+  projekt `.claude/skills/`) und Primitives prüfen. Neuen Skill nur bei wiederkehrendem Bedarf
   bauen (Quelle: bewährte `vault/lessons/`, Kandidaten nennt `/dream`). Wenige, scharfe Einheiten.
-- **Subagenten** (`.claude/agents/`) nur für Parallelisierung oder unabhängigen Review.
-- **Kontext-Hygiene:** Jeder Subagent bekommt nur seinen Auftrag + die für seine **Rolle/`area`**
-  relevanten Regeln/Lessons/Dateien — **nicht** den ganzen Vault/alle Lessons. Projektweite Regeln
-  hier in `CLAUDE.md`, rollen-spezifische in `.claude/agents/<name>.md`.
+- **Kontext-Hygiene:** Jeder Subagent bekommt nur seinen Auftrag + die für seine Rolle/`area`
+  relevanten Regeln/Lessons/Dateien — nicht den ganzen Vault. Projektweite Regeln hier in `CLAUDE.md`,
+  rollen-spezifische in `.claude/agents/<name>.md`, pfadgebundene in `.claude/rules/`.
 
 ## Empfohlene Settings (Session)
-**Opus** als Orchestrator (`/model opus`; Budget-Alternative: **`/model opusplan`** = Opus plant,
-Sonnet führt aus) · **Auto Mode** (Start-Default auf Pro/Max/Team; Shift+Tab prüfen) · **`/effort high`** (Default; höchste
-Denkleistung wie Review → `max`; Coding/Agentic darf `xhigh`; `ultracode` nur bewusst für große Audits) ·
-**`/goal`** zum Zielsetzen · bei UI/Frontend: **Screenshots** geben + **Opus** nutzen (deutlich
-besseres Vision-Modell als Sonnet).
+**Opus** als Orchestrator (`/model opus`; Budget-Alternative: `/model opusplan` = Opus plant,
+Sonnet führt aus) · **Auto Mode** (Start-Default auf Pro/Max/Team; Shift+Tab prüfen) · **`/effort high`**
+(Default; Review → `max`; Coding/Agentic darf `xhigh`; `ultracode` nur bewusst für große Audits) ·
+`/goal` zum Zielsetzen · bei UI/Frontend: Screenshots geben + Opus nutzen (deutlich besseres
+Vision-Modell als Sonnet).
 
 ## Eine Ebene höher (optional, wenn sich Läufe wiederholen)
 - **`/loop`** — lokal in der Session: Deploy/CI beobachten, Gate wiederholt laufen lassen.
 - **`/schedule`** (Cloud-Routine, Cron ≥ 1 h, arbeitet auf einem frischen Clone des Remote-Repos — kein
   lokaler Dateizugriff): nightly `{{VERIFY_BEFEHL}}` + Report als PR/Issue. Erst einrichten, wenn das Repo
   remote liegt und das Tageslimit passt.
-- **Explore → Plan → Code:** bei unklarem/mehrdateiigem Vorgehen zuerst im **Plan-Mode** erkunden &
-  planen (read-only), dann umsetzen. Kleine, klare Fixes direkt.
 
-## Kontext-Management (Performance — wichtig)
+## Kontext-Management (Performance)
 Volle Kontextfenster verschlechtern die Qualität. Darum bewusst sauber halten:
-- **`/clear`** zwischen unzusammenhängenden Tasks (vermeidet die „Kitchen-Sink-Session").
-- Nach **zwei** erfolglosen Korrekturen am selben Punkt → `/clear` + besser formulierter Prompt
+- `/clear` zwischen unzusammenhängenden Tasks (vermeidet die „Kitchen-Sink-Session").
+- Nach zwei erfolglosen Korrekturen am selben Punkt → `/clear` + besser formulierter Prompt
   (statt weiter im verschmutzten Kontext zu korrigieren).
-- **`/compact <Fokus>`** zum gezielten Verdichten. **Beim Kompaktieren immer erhalten:** geänderte
-  Dateien, Test-/Gate-Befehle und den aktuellen `PLAN.md`-Schritt.
-- Große Recherche/Exploration in **Subagenten** auslagern (eigener Kontext), nicht im Hauptkontext.
+- `/compact <Fokus>` zum gezielten Verdichten; dabei erhalten: geänderte Dateien, Test-/Gate-Befehle
+  und den aktuellen `PLAN.md`-Schritt.
+- Große Recherche/Exploration in Subagenten auslagern (eigener Kontext), nicht im Hauptkontext.
 
 ## Gedächtnis (Obsidian-Vault)
 - Entscheidungen → `vault/decisions/` · Lessons/Fixes → `vault/lessons/` · Referenzen → `vault/sources/`.
-- **Lessons mit `area:` skopen**; beim Arbeiten nur die zum Task passenden (`area`-relevanten) Lessons
-  laden — nicht den ganzen Ordner.
+- Lessons mit `area:` skopen; beim Arbeiten nur die zum Task passenden (`area`-relevanten) Lessons
+  laden — nicht den ganzen Ordner. Eine Lesson pro Datei, Einzeiler oben (so arbeiten die Modelle
+  nachweislich besser mit Gelerntem).
 - `vault/index.md` aktuell halten (Slug + Einzeiler je Seite), mit `[[Wikilinks]]` querverlinken.
-- **Lieber ein Detail zu viel notieren** (Pfade, Befehle, Fehlermeldungen wörtlich) — Aufräumen,
-  Dedupe, Staleness-Check und Index-Neubau übernimmt **`/dream`** (alle ~10 Sessions).
+- Lieber ein Detail zu viel notieren (Pfade, Befehle, Fehlermeldungen wörtlich) — Aufräumen,
+  Dedupe, Staleness-Check und Index-Neubau übernimmt `/dream` (alle ~10 Sessions).
 - Bereichs-Konventionen (z. B. Frontend/Backend/Datenzone) als `.claude/rules/<thema>.md` mit
   `paths:`-Frontmatter — laden nur, wenn dort gearbeitet wird; diese Datei bleibt unter 200 Zeilen.
-- Claude führt zusätzlich eine private **Auto-Memory** (`/memory` zeigt sie; liegt außerhalb des Repos) —
+- Claude führt zusätzlich eine private Auto-Memory (`/memory` zeigt sie; liegt außerhalb des Repos) —
   der Vault bleibt die versionierte Wahrheit.
 - (Optional später: llm_wiki auf `vault/` zeigen lassen → Graph + semantische Suche via MCP.)
 

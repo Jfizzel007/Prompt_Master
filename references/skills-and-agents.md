@@ -30,8 +30,10 @@ Bevor ein neuer Skill/Agent entsteht, der Reihe nach prüfen:
 - **Command** (`.claude/commands/*.md`): wiederkehrender Workflow, den der **User anstößt**
   (`/next`, `/gate`, `/dream` …). Frontmatter + `$ARGUMENTS` + `` !`befehl` ``-Preprocessing —
   Syntax: `references/power-features.md` §2.
-- **Subagent**: separater Lauf mit **eigenem Kontext** — nur für (a) Parallelisierung/„viel Claude"
-  oder (b) unabhängigen **Review** (frischer Blick). Sonst im Haupt-Agenten lösen.
+- **Subagent**: separater Lauf mit **eigenem Kontext**. Schwelle: wenige Tool-Calls → selbst;
+  größeres, unabhängiges Stück → Builder; frischer Blick auf nicht-triviale Änderungen → Reviewer;
+  Parallelisierung nur bei wirklich getrennten Strängen (`references/prompting-claude-5.md` §5 —
+  Opus 5 delegiert von sich aus zu viel).
 - **Hook** (`.claude/settings.json`): Automation, die **immer und deterministisch** greifen muss
   (Format nach Edit, Secrets-Schutz, SessionStart-Kontext) — nicht vom Modell abhängig.
   Syntax: `references/power-features.md` §1.
