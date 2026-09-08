@@ -44,6 +44,11 @@ Direkt **nach Phase 3, vor der Übergabe** an den User. Anwendung der offizielle
   6. **Fremd-Agent-Dubletten:** `grep -l "" AGENTS.md .cursorrules 2>/dev/null` — liegt eine parallele
      Instruktionsdatei, muss die `CLAUDE.md` sie per `@AGENTS.md` importieren (kein Symlink auf Windows)
      oder die Dublette wird gemeldet (`meta/lessons/agents-md-import-statt-symlink.md`).
+  7. **Gate-Befehle wörtlich ausführen:** jeden in `CLAUDE.md`, `PLAN.md` und `.claude/commands/` notierten
+     Verify-/Validate-Befehl genau so laufen lassen, wie er dasteht (frische Shell; auf Windows venv-Pfad statt
+     nacktem `python`). Wrappt das Projekt ein externes Tool (LLM-CLI, Engine, Renderer): **ein echter Aufruf
+     durch den gescaffoldeten Code**, nicht nur von Hand. Hat die README Mermaid-Diagramme: rendern
+     (`meta/lessons/gate-befehle-woertlich-im-zielordner-ausfuehren.md`, `mermaid-vor-push-rendern.md`).
 - **Rückgabe-Vertrag** (wie alle Subagenten): **Geprüft · Befunde (Datei:Zeile) · Verdict (PASS/FAIL)
   · Offenes**. Erst Befunde, dann Verdict (autoregressiv, `references/evals.md` §2).
 - **FAIL** → vor der Übergabe fixen, dann erneut. Jeder echte Fund → eine Meta-Lesson (`area`
