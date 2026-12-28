@@ -22,8 +22,8 @@ zeitlose Regeln formuliert. Ohne Verifikationsdatum ist nicht erkennbar, welche 
 welche Altbestand ist — und es gibt keinen eingebauten Anlass zur Re-Recherche.
 
 ## Zusätzliche Erkenntnis: Abrechnungsmodell gehört ins Routing
-Der User fährt das **Abo-Modell**. Fable 5 ist dort nur befristet enthalten (ab ~2026-07-07 nur
-API-Kosten) — eine rein fähigkeitsbasierte Empfehlung („nimm das stärkste Modell") wäre für ihn
+Im **Abo-Modell** ist Fable 5 nur befristet enthalten (ab ~2026-07-07 nur
+API-Kosten) — eine rein fähigkeitsbasierte Empfehlung („nimm das stärkste Modell") wäre dort
 falsch gewesen. Modell-Routing-Empfehlungen müssen **zum Abrechnungsmodell des Users passen**
 (Abo: Opus 4.8 + Sonnet 5 + Haiku dauerhaft; Fable 5 nur ad hoc solange verfügbar, nie in
 Agent-Frontmatter/Projekt-Routing verdrahten).

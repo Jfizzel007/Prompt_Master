@@ -13,8 +13,8 @@ Unterschiedlich stark; bewusst kombinieren:
    - User **wies die Spec zurück** → Zusammenfassung traf nicht (→ `intake`).
    - Ein **Platzhalter `{{…}}`** passte nicht zum Projekttyp (→ `templates`).
    - Zielordner-/Phasen-Logik fühlte sich **umständlich** an (→ `scaffold`).
-2. **User-Feedback (stärkstes direktes Signal).** Explizite Aussagen („das war umständlich") wörtlich
-   in die Lesson übernehmen.
+2. **User-Feedback (stärkstes direktes Signal).** Explizite Aussagen („das war umständlich")
+   sinngemäß in die Lesson übernehmen — ohne wörtliche Zitate und ohne private Details.
 3. **Smoke-Test (objektiv, sofort) + verzögerte Realität.** Der Smoke-Test (unten) misst objektiv, ob
    das erzeugte Setup *funktioniert*. Das **beste** Signal — lief das Projekt im Zielordner über
    Wochen gut? — sehe ich normalerweise nie (andere Session, anderer Ordner). Gegenmittel:

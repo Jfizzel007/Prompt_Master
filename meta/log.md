@@ -94,7 +94,7 @@
 - **Gut:** Zwei-Quellen-Recherche (claude-api-Skill für Modelle/Preise + claude-code-guide-Agent für
   Harness-Features) statt Gedächtnis · Funde: „xhigh meiden" überholt (jetzt offiziell für Coding/Agentic
   empfohlen) · Sonnet 5 ≈ Opus-Coding-Qualität → Delegations-Schwelle großzügiger · Fable 5 = neue
-  Spitzenklasse, aber im User-Abo nur befristet (ab ~07.07. API-only) → NICHT in Projekt-Routing
+  Spitzenklasse, aber im Abo nur befristet (ab ~07.07. API-only) → NICHT in Projekt-Routing
   verdrahten · neue Features dokumentiert (Dynamic Workflows/ultracode, /code-review ultra,
   Background-Sessions, Nested Subagents, maxTurns-Bug, /fast on|off).
 - **Eingebaut:** capability-rubric (Tabelle+Preise+Abo-Warnung+Effort neu), power-features (v2.1.198,

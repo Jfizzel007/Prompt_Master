@@ -1,4 +1,4 @@
-<!-- ABGELEITET aus CLAUDE.md (2026-09-08) für Codex/andere Agenten, die AGENTS.md statt CLAUDE.md lesen.
+<!-- ABGELEITET aus CLAUDE.md (2026-12-28) für Codex/andere Agenten, die AGENTS.md statt CLAUDE.md lesen.
      Bewusst eine Kopie statt @AGENTS.md-Import: die Identitätszeile („Du (Codex) …") muss je Agent anders
      lauten, und die CLAUDE.md bleibt die einzige handgepflegte Quelle. Nicht von Hand pflegen — nach
      Änderungen an CLAUDE.md neu ableiten:
@@ -85,9 +85,9 @@ Wenn das Scaffolding steht, **baust du das eigentliche Projekt NICHT hier weiter
    besser wird. Klare Schwächen in `references/`/`templates/` direkt zum Fix anbieten.
 
 ## Empfehlung an den User (einmal nennen) — Stand 2026-09-07
-Der User fährt das **Max-Abo** (Stand 2026-09-08). Für diese Meta-Arbeit darum **Fable 5.1** als Standard
-(`/model fable`; bis 50 % des Wochenlimits im Plan enthalten, darüber Usage-Credits) — **Opus 5**
-(`/model opus`, Plan-Default) als Reserve, wenn das Fable-Kontingent knapp wird.
+Für diese Meta-Arbeit hängt die Empfehlung am Plan. **Max-Abo:** **Fable 5.1** als Standard (`/model fable`;
+bis 50 % des Wochenlimits im Plan enthalten, darüber Usage-Credits), **Opus 5** (`/model opus`) als Reserve,
+wenn das Fable-Kontingent knapp wird. **Andere Pläne:** Opus 5.
 **Auto Mode** ist auf Pro/Max inzwischen Start-Default (Shift+Tab prüfen). **`/effort high`** ist Default;
 Review/Verifikation → `max`; Coding/Agentic auf Opus 5/Sonnet 5 darf `xhigh`. Erzeugte **Projekte laufen
 dauerhaft auf Opus 5 + Sonnet 5 + Haiku** (Aliasse `opus`/`sonnet`/`haiku`) — Fable nie in Projekt-Routing
