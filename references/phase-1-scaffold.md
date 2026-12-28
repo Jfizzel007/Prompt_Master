@@ -124,6 +124,7 @@ Bei **sensiblen Privatdaten** (z. B. Recht, Finanzen) im Intake
 committet/gepusht werden), dann Git **an ALLEN Stellen konsistent entfernen** (sonst „git-Leichen"):
 - **`settings.json`** — keine `git add/commit`-Allows (Block weglassen).
 - **`commands/next.md` + `handover.md`** — „committen" → **Eintrag in `vault/log.md`** ersetzen.
+- **`commands/dream.md`** — `git log` streichen, `log.md` liefert den Kontext.
 - **`PLAN.md`** — keinen Commit-Verweis; „Meilenstein 0" ohne Git-Schritt.
 - **`CLAUDE.md`** — Abschnitt „Versionierung ohne Git": Nachvollziehbarkeit via **`vault/log.md`** +
   **immutable Roh-Baseline** (`_rohdaten/` per `permissions.deny`), gegen die sich der Stand prüfen lässt.

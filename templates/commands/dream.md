@@ -6,7 +6,8 @@ Du führst den **Dreaming-Job** über `vault/` aus (Vorbild: Anthropic Memory+Dr
 **Non-destruktiv arbeiten: erst Plan zeigen, dann nach Bestätigung ändern.**
 
 1. **Bestandsaufnahme:** Alle Vault-Dateien sichten (`lessons/`, `decisions/`, `entities/`,
-   `concepts/`, `sources/`, `log.md`) + `git log --oneline -30` für Kontext.
+   `concepts/`, `sources/`, `log.md`) + `git log --oneline -30` für Kontext
+   (Projekt ohne Git: `log.md` genügt).
 2. **Analyse — sammle als Änderungsplan:**
    - **Duplikate/Überschneidungen** (zusammenführen, Redirects via `[[…]]`)
    - **Staleness:** Widerspricht eine Lesson/Decision dem heutigen Code-Stand? (stichprobenartig

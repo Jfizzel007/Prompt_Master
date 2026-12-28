@@ -1,6 +1,6 @@
 ---
 description: Verifikations-Gate ausführen — deterministische Checks + bei nicht-trivialen Schritten adversarialer Review (Befunde vor Verdict).
-argument-hint: [optional: was geprüft werden soll]
+argument-hint: "[optional: was geprüft werden soll]"
 ---
 
 Führe das Verifikations-Gate für die letzte Änderung aus ($ARGUMENTS, falls angegeben).

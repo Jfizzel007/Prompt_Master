@@ -21,6 +21,6 @@ Ziel: Der Prompt Master lernt aus **diesem** Lauf für den nächsten — non-des
 4. **Sofort-Fix anbieten:** Ist die Ursache eine klare Schwäche in `references/` oder `templates/`?
    → dem User vorschlagen, sie **jetzt fest einzubauen** (dann ist es kein „Merken" mehr). Erst nach OK ändern.
 5. **Index + Log:** `meta/index.md` ergänzen (Slug + Einzeiler je Lesson); ein Eintrag in `meta/log.md`
-   (Datum · Projekt/Typ · Zielordner · Gut · Reibung · Lessons-Slugs).
+   (Datum · neutrale Projektbezeichnung/Typ · Gut · Reibung · Lessons-Slugs) — kein Zielordner, kein Pfad.
 6. **Promotion prüfen:** Trat dasselbe Muster nun ≥2× auf? → vorschlagen, es fest in die Methodik
    (references/templates) zu ziehen und die Einzel-Lessons in `index.md` als „eingebaut" zu markieren.

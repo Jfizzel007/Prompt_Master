@@ -6,7 +6,7 @@ tags: []
 # Meta-Lesson: {{TITEL}}
 
 - **Datum:** {{JJJJ-MM-TT}}
-- **Lauf:** {{Projektname/Typ des Laufs, in dem das auffiel}}
+- **Lauf:** {{neutrale Projektbezeichnung/Typ des Laufs, in dem das auffiel}}
 - **Signalquelle:** {{Selbst-Retro | User-Feedback | Smoke-Test | verzögerte Nachfrage}}
 
 ## Was passierte

@@ -1,11 +1,11 @@
 # Meta-Log — Scaffolding-Läufe des Prompt Masters
 
-> Ein kurzer Eintrag pro Lauf (von `/retro` geschrieben). Datum · Projekt/Typ · Zielordner ·
+> Ein kurzer Eintrag pro Lauf (von `/retro` geschrieben). Datum · neutrale Projektbezeichnung/Typ ·
 > was gut lief · was hakte · Lessons-Slugs. Chronologisch, neueste oben.
+> Das Repo ist öffentlich: keine echten Pfade oder Projektnamen eintragen.
 
 <!-- Vorlage:
-## JJJJ-MM-TT — <Projektname> (<Typ>)
-- **Zielordner:** <pfad>
+## JJJJ-MM-TT — <neutrale Projektbezeichnung> (<Typ>)
 - **Gut:** <…>
 - **Reibung:** <…>
 - **Lessons:** [[slug-1]], [[slug-2]]

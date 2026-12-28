@@ -32,9 +32,11 @@ Direkt **nach Phase 3, vor der Übergabe** an den User. Anwendung der offizielle
   1. **Vollständigkeit:** Liegen alle erwarteten Dateien? (`CLAUDE.md`, `spec.md`, `PLAN.md`,
      `.claude/settings.json`, `.claude/commands/*`, `.claude/agents/*`, `vault/`, `.gitignore`.)
   2. **Keine Leichen:** **kein verbliebener `{{…}}`-Platzhalter** irgendwo
-     (`grep -rn "{{" <zielordner>` muss leer sein) — der häufigste Übergabe-Fehler.
+     (`grep -rn --exclude="_template.md" "{{" <zielordner>` muss leer sein) — der häufigste Übergabe-Fehler.
+     Ausgenommen sind die Notizvorlagen `vault/**/_template.md`: dort bleiben die Platzhalter absichtlich stehen.
   3. **Konsistenz:** Verweist die `CLAUDE.md` nur auf real existierende Dateien/Commands? Stimmt der
-     `{{VERIFY_BEFEHL}}` mit dem Projekttyp überein? Ist `git` initialisiert + erster Commit da?
+     `{{VERIFY_BEFEHL}}` mit dem Projekttyp überein? Ist `git` initialisiert + erster Commit da
+     (Modus „kein Git": stattdessen keine Git-Reste, Versionierung über `vault/log.md`)?
   4. **Trockenlauf `/next`:** Den `/next`-Command **lesen** und durchdenken: Findet er den nächsten
      `[ ]`-Schritt in `PLAN.md`? Ist das Gate ausführbar?
   5. **MCP-Abhängigkeit:** Braucht die Pipeline ein MCP (z. B. Art via PixelLab)? Dann muss es —
