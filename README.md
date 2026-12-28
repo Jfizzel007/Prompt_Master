@@ -121,7 +121,7 @@ flowchart TD
     P -- nein --> N["Lesson bleibt Merkzettel"]
 ```
 
-Der Meta-Vault (`meta/`) ist die versionierte Geschichte des Werkzeugs: 29 Lessons, 13 Log-Einträge
+Der Meta-Vault (`meta/`) ist die versionierte Geschichte des Werkzeugs: 32 Lessons, 14 Log-Einträge
 (Projektläufe und Selbst-Updates), ein Index, in dem jede Lesson entweder offen oder mit Datum als
 „eingebaut" markiert ist. Beispiele für Promotionen, die daraus entstanden sind:
 
@@ -194,7 +194,7 @@ nachvollziehbar bleibt:
 
 ## 9. Stand, Grenzen, Roadmap
 
-**Stand (September 2026):** in aktiver Nutzung für eigene Projekte; 13 dokumentierte Läufe im Log;
+**Stand (September 2026):** in aktiver Nutzung für eigene Projekte; 14 dokumentierte Einträge im Log;
 Methodik auf Claude Code 2.1.26x und die Claude-5-Modellfamilie aktualisiert.
 
 **Grenzen:** Das Werkzeug ist auf Claude Code zugeschnitten. Andere Agenten-CLIs lesen zwar
